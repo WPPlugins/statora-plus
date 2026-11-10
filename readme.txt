@@ -4,7 +4,7 @@ Tags: woocommerce, analytics, statistics, reports, stats
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.11.46
+Stable tag: 0.11.47
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,11 @@ No. Return statistics are based on WooCommerce refund records and the refunded q
 Not yet. The plugin's administration interface is currently available in Greek only.
 
 == Changelog ==
+
+= 0.11.47 =
+* Harden historical product-view source queries and validate adapter schema/table selections.
+* Use prepared integer limits and WordPress timezone-aware retry timestamps.
+* Use WordPress URL parsing for Statify source URLs.
 
 = 0.11.46 =
 * Place narrowly scoped Plugin Check security-rule annotations on the database-call lines that use constructor-generated table identifiers.
