@@ -4,7 +4,7 @@ Tags: woocommerce, analytics, statistics, reports, stats
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.11.47
+Stable tag: 0.11.48
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,9 @@ No. Return statistics are based on WooCommerce refund records and the refunded q
 Not yet. The plugin's administration interface is currently available in Greek only.
 
 == Changelog ==
+
+= 0.11.48 =
+* Fix stock sorting to match the displayed stock quantities for variable products.
 
 = 0.11.47 =
 * Harden historical product-view source queries and validate adapter schema/table selections.

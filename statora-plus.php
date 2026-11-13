@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Statora Plus
  * Description: View key WooCommerce product statistics in one clear dashboard.
- * Version: 0.11.47
+ * Version: 0.11.48
  * Author: Panagiotis Pavlidis
  * Author URI: https://gr.linkedin.com/in/frozenfiregr
  * Requires at least: 6.0
@@ -163,7 +163,7 @@ if (!interface_exists('STATPL_Historical_View_Adapter')) {
 }
 
 final class STATPL_Core {
-    const VERSION = '0.11.47';
+    const VERSION = '0.11.48';
     const VIEW_IMPORT_SCHEMA_VERSION = '1.0.0';
     const VIEW_IMPORT_STATE_SCHEMA_VERSION = '1.1.0';
     const VIEW_IMPORT_EVENTS_SCHEMA_VERSION = '1.3.0';
@@ -10274,9 +10274,38 @@ private function initialize_slimstat_view_import() {
                 array_push($args, $like, $like, $like);
             }
             $join = " LEFT JOIN {$wpdb->postmeta} sku ON (sku.post_id = p.ID AND sku.meta_key = '_sku')";
-            $order_columns = ['title'=>'p.post_title','date'=>'p.post_date','sku'=>'sku.meta_value','stock'=>'CAST(stock_meta.meta_value AS DECIMAL(20,6))'];
+            $order_columns = ['title'=>'p.post_title','date'=>'p.post_date','sku'=>'sku.meta_value'];
             if ($orderby === 'stock') {
+                // Match the stock quantity shown in the dashboard: parent-managed stock
+                // takes precedence; otherwise sum only variations managing their own stock.
+                $join .= " LEFT JOIN {$wpdb->postmeta} stock_manage ON (stock_manage.post_id = p.ID AND stock_manage.meta_key = '_manage_stock')";
                 $join .= " LEFT JOIN {$wpdb->postmeta} stock_meta ON (stock_meta.post_id = p.ID AND stock_meta.meta_key = '_stock')";
+                $join .= " LEFT JOIN (
+                    SELECT variation.post_parent AS product_id,
+                        COUNT(*) AS managed_variations,
+                        SUM(CASE
+                            WHEN variation_stock.meta_value REGEXP '^-?[0-9]+([.][0-9]+)?$'
+                            THEN CAST(variation_stock.meta_value AS DECIMAL(20,6))
+                            ELSE 0
+                        END) AS variation_quantity
+                    FROM {$wpdb->posts} variation
+                    INNER JOIN {$wpdb->postmeta} variation_manage
+                        ON variation_manage.post_id = variation.ID
+                        AND variation_manage.meta_key = '_manage_stock'
+                        AND variation_manage.meta_value = 'yes'
+                    LEFT JOIN {$wpdb->postmeta} variation_stock
+                        ON variation_stock.post_id = variation.ID
+                        AND variation_stock.meta_key = '_stock'
+                    WHERE variation.post_type = 'product_variation'
+                    GROUP BY variation.post_parent
+                ) statpl_variation_stock ON statpl_variation_stock.product_id = p.ID";
+                $order_columns['stock'] = "CASE
+                    WHEN stock_manage.meta_value = 'yes'
+                        THEN CAST(COALESCE(stock_meta.meta_value, '0') AS DECIMAL(20,6))
+                    WHEN statpl_variation_stock.managed_variations > 0
+                        THEN statpl_variation_stock.variation_quantity
+                    ELSE NULL
+                END";
             }
             if (in_array($orderby, ['views', 'views24'], true)) {
                 $since_mysql = $this->today_start_mysql();
