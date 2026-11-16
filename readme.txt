@@ -4,7 +4,7 @@ Tags: woocommerce, analytics, statistics, reports, stats
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.11.48
+Stable tag: 0.11.49
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Built around three principles: **Reliability, Simplicity and Autonomy.**
 
 Statora Plus combines WooCommerce order data with its own product-page view tracking system to provide a clearer picture of product performance.
 
-**The plugin's administration interface is currently available in Greek only.**
+**The administration interface is available in English and Greek. The displayed language follows your WordPress site language.**
 
 Requires WooCommerce to be installed and activated.
 
@@ -77,9 +77,14 @@ No. Return statistics are based on WooCommerce refund records and the refunded q
 
 = Is the administration interface available in English? =
 
-Not yet. The plugin's administration interface is currently available in Greek only.
+Yes. The administration interface is available in English and Greek. The displayed language follows your WordPress site language.
 
 == Changelog ==
+
+= 0.11.49 =
+* Add English as the plugin's default language.
+* Add Greek translations for the administration interface.
+* Introduce WordPress internationalization support for dashboard and notification messages.
 
 = 0.11.48 =
 * Fix stock sorting to match the displayed stock quantities for variable products.

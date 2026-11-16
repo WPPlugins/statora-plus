@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Statora Plus
  * Description: View key WooCommerce product statistics in one clear dashboard.
- * Version: 0.11.48
+ * Version: 0.11.49
  * Author: Panagiotis Pavlidis
  * Author URI: https://gr.linkedin.com/in/frozenfiregr
  * Requires at least: 6.0
@@ -12,6 +12,7 @@
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: statora-plus
+ * Domain Path: /languages
  */
 if (!defined('ABSPATH')) { exit; }
 
@@ -223,26 +224,26 @@ final class STATPL_Core {
      */
     public function prepare_deactivation() {
         if (!current_user_can('activate_plugins')) {
-            wp_die(esc_html__('Δεν έχεις δικαίωμα εκτέλεσης αυτής της ενέργειας.', 'statora-plus'));
+            wp_die(esc_html__('You are not allowed to perform this action.', 'statora-plus'));
         }
         check_admin_referer('statpl_prepare_deactivation');
 
         $choice = isset($_GET['choice']) ? sanitize_key(wp_unslash($_GET['choice'])) : '';
         if (!in_array($choice, ['retain', 'delete'], true)) {
-            wp_die(esc_html__('Μη έγκυρη επιλογή διατήρησης δεδομένων.', 'statora-plus'));
+            wp_die(esc_html__('Invalid data retention option.', 'statora-plus'));
         }
 
         $redirect = isset($_GET['redirect_to']) ? esc_url_raw(wp_unslash($_GET['redirect_to'])) : '';
         $parts = wp_parse_url($redirect);
         $query = [];
         if (!is_array($parts) || empty($parts['path']) || basename($parts['path']) !== 'plugins.php') {
-            wp_die(esc_html__('Μη έγκυρος προορισμός απενεργοποίησης.', 'statora-plus'));
+            wp_die(esc_html__('Invalid deactivation destination.', 'statora-plus'));
         }
         if (!empty($parts['query'])) {
             parse_str($parts['query'], $query);
         }
         if (($query['action'] ?? '') !== 'deactivate' || ($query['plugin'] ?? '') !== plugin_basename(__FILE__)) {
-            wp_die(esc_html__('Η ενέργεια δεν αφορά το Statora Plus.', 'statora-plus'));
+            wp_die(esc_html__('This action does not apply to Statora Plus.', 'statora-plus'));
         }
 
         update_option('statpl_deactivation_choice', $choice, false);
@@ -708,9 +709,7 @@ final class STATPL_Core {
         $technical = in_array($probe, ['missing_tables','incompatible_schema','database_error'], true)
             || ($slimstat_pending && $probe === 'not_installed')
             || in_array($discovery, ['provider_error','invalid_registry','lock_unavailable','lock_session_lost'], true);
-        if (in_array($discovery, ['busy','not_checked','unknown'], true)) {
-            return ['state' => 'importing', 'report' => $report];
-        }
+        
         $has_source = is_array($slimstat) || !empty($sources);
         $active = false;
         foreach ($sources as $source) {
@@ -775,31 +774,48 @@ final class STATPL_Core {
         }
 
         $report_url = admin_url('admin.php?page=statpl-history-report');
+        
         $messages = [
-            'importing' => ['title' => 'Επεξεργασία ιστορικού', 'body' => 'Η αρχική εισαγωγή των ιστορικών προβολών προϊόντων βρίσκεται σε εξέλιξη. Τα στατιστικά ενδέχεται να μην είναι ακόμη πλήρη μέχρι να ολοκληρωθεί η διαδικασία.'],
-            'success' => ['title' => 'Το Statora Plus είναι έτοιμο!', 'body' => 'Η εισαγωγή των προηγούμενων καταγεγραμμένων προβολών για τα προϊόντα του καταστήματός σας ολοκληρώθηκε επιτυχώς.'],
-            'partial' => ['title' => 'Το Statora Plus είναι έτοιμο!', 'body' => 'Η εισαγωγή των προηγούμενων καταγεγραμμένων προβολών για τα προϊόντα του καταστήματός σας ολοκληρώθηκε μερικώς.'],
-            'none' => ['title' => 'Το Statora Plus είναι έτοιμο!', 'body' => 'Δεν βρέθηκαν διαθέσιμες προηγούμενες καταγεγραμμένες προβολές προϊόντων για εισαγωγή.'],
-            'technical' => ['title' => 'Το Statora Plus είναι έτοιμο!', 'body' => 'Δεν ήταν δυνατή η εισαγωγή των προηγούμενων καταγεγραμμένων προβολών των προϊόντων σας λόγω τεχνικού προβλήματος.'],
+            'importing' => [
+                'title' => __('Historical Data Processing', 'statora-plus'),
+                'body' => __('The initial import of historical product views is in progress. Statistics may be incomplete until the process is finished.', 'statora-plus'),
+            ],
+            'success' => [
+                'title' => __('Statora Plus is ready!', 'statora-plus'),
+                'body' => __('The import of previously recorded product views for your store has been completed successfully.', 'statora-plus'),
+            ],
+            'partial' => [
+                'title' => __('Statora Plus is ready!', 'statora-plus'),
+                'body' => __('The import of previously recorded product views for your store was partially completed.', 'statora-plus'),
+            ],
+            'none' => [
+                'title' => __('Statora Plus is ready!', 'statora-plus'),
+                'body' => __('No previously recorded product views were available for import.', 'statora-plus'),
+            ],
+            'technical' => [
+                'title' => __('Statora Plus is ready!', 'statora-plus'),
+                'body' => __('Your historical product views could not be imported due to a technical issue.', 'statora-plus'),
+            ],
         ];
+
         $message = $messages[$state] ?? $messages['importing'];
         echo '<div class="statpl-history-notice statpl-history-notice-' . esc_attr($state) . '" role="status" aria-live="polite">';
-        echo '<button type="button" class="statpl-history-notice-close" aria-label="Κλείσιμο ειδοποίησης">&times;</button>';
+        echo '<button type="button" class="statpl-history-notice-close" aria-label="' . esc_attr__('Dismiss notification', 'statora-plus') . '">&times;</button>';
         if ($state === 'importing') { echo '<span class="statpl-history-notice-icon dashicons dashicons-info-outline" aria-hidden="true"></span>'; }
         echo '<strong>' . esc_html($message['title']) . '</strong>';
         echo '<p>' . esc_html($message['body']) . '</p>';
         if ($state !== 'importing') {
             if ($state === 'none') {
-                echo '<p>Το Statora Plus ξεκινά την καταγραφή των προβολών των προϊόντων σας από τώρα και λειτουργεί αυτόνομα.</p>';
+                echo '<p>' . esc_html__('Statora Plus will now independently track your product views.', 'statora-plus') . '</p>';
             } elseif ($state === 'success') {
-                echo '<p>Από εδώ και στο εξής, το Statora Plus καταγράφει αυτόνομα τις νέες προβολές των προϊόντων σας.</p>';
+                echo '<p>' . esc_html__('From now on, Statora Plus independently tracks new product views.', 'statora-plus') . '</p>';
             } else {
-                echo '<p>Το Statora Plus συνεχίζει να καταγράφει αυτόνομα τις νέες προβολές των προϊόντων σας.</p>';
+                echo '<p>' . esc_html__('Statora Plus continues to independently track new product views.', 'statora-plus') . '</p>';
             }
-            echo '<p><strong>Δεν απαιτείται κάποια άλλη ενέργεια εκ μέρους σας.</strong></p>';
+            echo '<p><strong>' . esc_html__('No further action is required from you.', 'statora-plus') . '</strong></p>';
         }
         if (in_array($state, ['partial','technical'], true)) {
-            echo '<a class="statpl-history-report-link" href="' . esc_url($report_url) . '">Περισσότερες πληροφορίες →</a>';
+            echo '<a class="statpl-history-report-link" href="' . esc_url($report_url) . '">' . esc_html__('More information', 'statora-plus') . ' →</a>';
         }
         echo '</div>';
     }
@@ -807,7 +823,7 @@ final class STATPL_Core {
     /** Settings page with an administrator-friendly, privacy-safe import summary. */
     public function render_historical_import_report_page() {
         if (!current_user_can('manage_woocommerce')) {
-            wp_die(esc_html__('Δεν έχεις δικαίωμα προβολής αυτής της σελίδας.', 'statora-plus'));
+            wp_die(esc_html__('You are not allowed to view this page.', 'statora-plus'));
         }
         $notice_state = (string) get_option('statpl_history_final_notice_shown', '');
         $notice_time = absint(get_option('statpl_history_final_notice_at', 0));
@@ -822,34 +838,44 @@ final class STATPL_Core {
         }
         $report = $this->get_historical_import_report_summary();
         $lifecycle = $this->get_historical_import_lifecycle_state();
-        echo '<div class="wrap"><h1>Αρχική εγκατάσταση και ιστορικό προβολών</h1>';
+        echo '<div class="wrap"><h1>' . esc_html__('Initial Setup and View History', 'statora-plus') . '</h1>';
         if (($lifecycle['state'] ?? '') === 'technical') {
-            echo '<p>Δεν ήταν δυνατή η ολοκλήρωση της ανάγνωσης μίας διαθέσιμης πηγής ιστορικών προβολών. Το Statora Plus συνεχίζει αυτόνομα την καταγραφή νέων προβολών προϊόντων.</p>';
+            echo '<p>' . esc_html__('A historical view source could not be fully read. Statora Plus continues to independently track new product views.', 'statora-plus') . '</p>';
             $slimstat_probe = (string) get_option('statpl_history_slimstat_probe', '');
             if (in_array($slimstat_probe, ['missing_tables','incompatible_schema','database_error'], true)) {
-                echo '<p><strong>SlimStat:</strong> Δεν ήταν δυνατή η ανάγνωση των ιστορικών δεδομένων του.</p>';
+                echo '<p><strong>SlimStat:</strong> ' . esc_html__('Its historical data could not be read.', 'statora-plus') . '</p>';
             }
         } elseif (($lifecycle['state'] ?? '') === 'partial') {
-            echo '<p>Η εισαγωγή ολοκληρώθηκε με μερικό αποτέλεσμα. Οι εγγραφές που εισήχθησαν επιτυχώς διατηρούνται και η αυτόνομη καταγραφή συνεχίζεται.</p>';
+            echo '<p>' . esc_html__('The import was partially completed. Successfully imported records have been retained, and independent tracking continues.', 'statora-plus') . '</p>';
         }
         if (empty($report['available'])) {
-            echo '<p>Η αναλυτική αναφορά δεν είναι προσωρινά διαθέσιμη. Τα στατιστικά του καταστήματος δεν επηρεάζονται.</p></div>';
+           echo '<p>' . esc_html__('The detailed report is temporarily unavailable. Store statistics are not affected.', 'statora-plus') . '</p></div>';
             return;
         }
-        echo '<p>Συγκεντρωτικά αποτελέσματα εισαγωγής ιστορικών προβολών προϊόντων.</p>';
-        echo '<table class="widefat striped"><thead><tr><th>Πηγή</th><th>Επιλέξιμες εγγραφές</th><th>Εισήχθησαν</th><th>Δεν εισήχθησαν</th><th>Σε επαναπροσπάθεια</th><th>Επιλύθηκαν με επαναπροσπάθεια</th><th>Οριστικές αποτυχίες</th><th>Αιτία αποτυχίας</th></tr></thead><tbody>';
+           echo '<p>' . esc_html__('Summary of historical product view import results.', 'statora-plus') . '</p>';
+            echo '<table class="widefat striped"><thead><tr>';
+            echo '<th>' . esc_html__('Source', 'statora-plus') . '</th>';
+            echo '<th>' . esc_html__('Eligible Records', 'statora-plus') . '</th>';
+            echo '<th>' . esc_html__('Imported', 'statora-plus') . '</th>';
+            echo '<th>' . esc_html__('Not Imported', 'statora-plus') . '</th>';
+            echo '<th>' . esc_html__('Pending Retry', 'statora-plus') . '</th>';
+            echo '<th>' . esc_html__('Resolved After Retry', 'statora-plus') . '</th>';
+            echo '<th>' . esc_html__('Permanent Failures', 'statora-plus') . '</th>';
+            echo '<th>' . esc_html__('Failure Reason', 'statora-plus') . '</th>';
+            echo '</tr></thead><tbody>';
         if (empty($report['sources'])) {
-            echo '<tr><td colspan="8">Δεν υπάρχουν διαθέσιμα ιστορικά δεδομένα προς αναφορά.</td></tr>';
+            echo '<tr><td colspan="8">' . esc_html__('No historical data is available to report.', 'statora-plus') . '</td></tr>';
         } else {
             foreach ($report['sources'] as $row) {
-                echo '<tr><td>' . esc_html((string) $row['source_name']) . '</td><td>' . esc_html((string) (int) $row['eligible']) . '</td><td>' . esc_html((string) (int) $row['imported']) . '</td><td>' . esc_html((string) (int) $row['not_imported']) . '</td><td>' . esc_html((string) (int) $row['pending_retries']) . '</td><td>' . esc_html((string) (int) $row['retry_resolved']) . '</td><td>' . esc_html((string) (int) $row['final_failures']) . '</td><td>' . ((int) $row['failed'] > 0 ? 'Ορισμένες εγγραφές δεν μπόρεσαν να καταγραφούν μετά από επαναπροσπάθειες.' : '—') . '</td></tr>';
+                echo '<tr><td>' . esc_html((string) $row['source_name']) . '</td><td>' . esc_html((string) (int) $row['eligible']) . '</td><td>' . esc_html((string) (int) $row['imported']) . '</td><td>' . esc_html((string) (int) $row['not_imported']) . '</td><td>' . esc_html((string) (int) $row['pending_retries']) . '</td><td>' . esc_html((string) (int) $row['retry_resolved']) . '</td><td>' . esc_html((string) (int) $row['final_failures']) . '</td><td>' . ((int) $row['failed'] > 0 ? esc_html__('Some records could not be imported after multiple retry attempts.', 'statora-plus') : '—') . '</td></tr>';
             }
         }
         echo '</tbody></table>';
         if ((int) $report['failed'] > 0) {
-            echo '<h2>Τι σημαίνουν τα αποτελέσματα</h2><p>Ορισμένες ιστορικές εγγραφές δεν ήταν δυνατό να εισαχθούν. Οι επιτυχημένες εισαγωγές διατηρούνται και το Statora Plus συνεχίζει κανονικά την αυτόνομη καταγραφή νέων προβολών.</p>';
+            echo '<h2>' . esc_html__('Understanding the Results', 'statora-plus') . '</h2>';
+            echo '<p>' . esc_html__('Some historical records could not be imported. Successfully imported records have been retained, and Statora Plus continues to independently track new views as usual.', 'statora-plus') . '</p>';
         }
-        echo '<p>Η αναφορά περιέχει μόνο συγκεντρωτικά αποτελέσματα. Δεν αποθηκεύονται ή εμφανίζονται προσωπικά στοιχεία επισκεπτών.</p></div>';
+        echo '<p>' . esc_html__('This report contains aggregated results only. No personal visitor information is stored or displayed.', 'statora-plus') . '</p></div>';
     }
 
     /** Verify every required column before persisting a schema-version marker. */
@@ -2053,7 +2079,7 @@ private function maybe_upgrade_view_source_schema() {
 
     public function woocommerce_notice() {
         if (!current_user_can('manage_options') || class_exists('WooCommerce')) return;
-        echo '<div class="notice notice-warning"><p><strong>Statora Plus:</strong> WooCommerce is not active. Product/order statistics are unavailable.</p></div>';
+        echo '<div class="notice notice-warning"><p><strong>Statora Plus:</strong> ' . esc_html__('WooCommerce is not active. Product/order statistics are unavailable.', 'statora-plus') . '</p></div>';
     }
     public function enqueue_frontend() {
         if (!function_exists('is_product') || !is_product()) return;
@@ -2255,12 +2281,12 @@ private function maybe_upgrade_view_source_schema() {
             'plugin' => plugin_basename(__FILE__),
             'endpoint' => admin_url('admin-post.php'),
             'nonce' => wp_create_nonce('statpl_prepare_deactivation'),
-            'title' => 'Απενεργοποίηση Statora Plus',
-            'message' => 'Τι θέλεις να γίνει με τα στατιστικά και τα δεδομένα του Statora Plus;',
-            'retain' => 'Ναι, διατήρηση όλων των δεδομένων',
-            'delete' => 'Όχι, διαγραφή όλων των δεδομένων',
-            'cancel' => 'Ακύρωση',
-            'warning' => 'Η διαγραφή δεν μπορεί να αναιρεθεί.',
+            'title' => __('Deactivate Statora Plus', 'statora-plus'),
+            'message' => __('What would you like to do with Statora Plus statistics and data?', 'statora-plus'),
+            'retain' => __('Yes, retain all data', 'statora-plus'),
+            'delete' => __('No, delete all data', 'statora-plus'),
+            'cancel' => __('Cancel', 'statora-plus'),
+            'warning' => __('Deletion cannot be undone.', 'statora-plus'),
         ];
         wp_add_inline_script('jquery-core', 'window.StatoraDeactivatePrompt = ' . wp_json_encode($config) . ';', 'before');
         $js = <<<'STATPL_DEACTIVATION_JS'
@@ -10212,7 +10238,10 @@ private function initialize_slimstat_view_import() {
     }
     public function render_page() {
         if (!current_user_can('manage_woocommerce')) wp_die(esc_html__('You do not have permission to access this page.', 'statora-plus'));
-        if (!class_exists('WooCommerce')) { echo '<div class="wrap statpl-metrics-wrap"><h1>Στατιστικά προϊόντων</h1><p>Απαιτείται ενεργό WooCommerce.</p></div>'; return; }
+        if (!class_exists('WooCommerce')) {
+           echo '<nav class="nav-tab-wrapper"><a class="nav-tab '.($view === 'overview' ? 'nav-tab-active' : '').'" href="'.esc_url($overview_url).'">' . esc_html__('Overview', 'statora-plus') . '</a><a class="nav-tab '.($view === 'products' ? 'nav-tab-active' : '').'" href="'.esc_url($products_url).'">' . esc_html__('Product Statistics', 'statora-plus') . '</a></nav>';
+        return;
+        }
 
         // These query parameters only filter a read-only dashboard; no state-changing action is performed.
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only search filter; capability is checked above and input is sanitized.
@@ -10418,9 +10447,9 @@ if (false === $sku_ids) {
             $stock_summary = $this->stock_summary_for_product($product);
             $product_status = get_post_status($product_id);
             $visibility_labels = [
-                'private' => 'Κρυφό',
-                'draft' => 'Πρόχειρο',
-                'pending' => 'Σε αναμονή',
+                'private' => __('Private', 'statora-plus'),
+                'draft' => __('Draft', 'statora-plus'),
+                'pending' => __('Pending', 'statora-plus'),
             ];
             $rows[] = ['id'=>$product_id,'title'=>$product->get_name(),'date'=>get_post_field('post_date',$product_id),'sku'=>$product->get_sku(),
                 'product_visibility'=>$visibility_labels[$product_status] ?? '',
@@ -10443,50 +10472,214 @@ if (false === $sku_ids) {
         echo '<div class="wrap statpl-metrics-wrap"><h1>Statora Plus</h1>';
         $overview_url = add_query_arg(['page'=>'statpl-product-metrics','view'=>'overview'], admin_url('admin.php'));
         $products_url = add_query_arg(['page'=>'statpl-product-metrics','view'=>'products'], admin_url('admin.php'));
-        echo '<nav class="nav-tab-wrapper"><a class="nav-tab '.($view === 'overview' ? 'nav-tab-active' : '').'" href="'.esc_url($overview_url).'">Συνολική εικόνα</a><a class="nav-tab '.($view === 'products' ? 'nav-tab-active' : '').'" href="'.esc_url($products_url).'">Στατιστικά ανά προϊόν</a></nav>';
+        echo '<nav class="nav-tab-wrapper"><a class="nav-tab '.($view === 'overview' ? 'nav-tab-active' : '').'" href="'.esc_url($overview_url).'">' . esc_html__('Overview', 'statora-plus') . '</a><a class="nav-tab '.($view === 'products' ? 'nav-tab-active' : '').'" href="'.esc_url($products_url).'">' . esc_html__('Product Statistics', 'statora-plus') . '</a></nav>';
 
         $this->render_historical_import_notice();
         if ($view === 'overview') {
-            echo '<h2>Συνολικά στατιστικά καταστήματος</h2>'; 
+            echo '<h2>' . esc_html__('Store Overview Statistics', 'statora-plus') . '</h2>'; 
             // Group related metrics into compact rows instead of a wall of individual cards.
             $metric_rows = [
-                ['class'=>'statpl-overview-three','items'=>[
-                    'Προϊόντα'=>$summary['products'], 'Προβολές'=>$summary['views'], 'Προβολές σήμερα'=>$summary['views24']
-                ]],
-                ['class'=>'statpl-overview-three','items'=>[
-                    'Συνολικές παραγγελίες'=>$summary['total_orders'], 'Καθαρές παραγγελίες'=>$summary['orders'], 'Παραγγελίες σήμερα'=>$summary['orders24']
-                ]],
-                ['class'=>'','items'=>['Πωληθέντα τεμάχια'=>$summary['units'], 'Πωληθέντα τεμάχια σήμερα'=>$summary['units24']]],
-                ['class'=>'','items'=>['Έσοδα χωρίς ΦΠΑ'=>$summary['revenue'], 'Έσοδα σήμερα'=>$summary['revenue24']]],
-                ['class'=>'','items'=>['Ακυρώσεις'=>$summary['cancelled'], 'Ακυρώσεις σήμερα'=>$summary['cancelled24']]],
-                ['class'=>'','items'=>['Επιστροφές χρημάτων'=>$summary['refunds'], 'Επιστροφές σήμερα'=>$summary['refunds24']]],
+                [
+                    'class' => 'statpl-overview-three',
+                    'items' => [
+                        [
+                            'id' => 'products',
+                            'label' => __('Products', 'statora-plus'),
+                            'value' => $summary['products'],
+                            'type' => 'number',
+                        ],
+                        [
+                            'id' => 'views',
+                            'label' => __('Views', 'statora-plus'),
+                            'value' => $summary['views'],
+                            'type' => 'number',
+                        ],
+                        [
+                            'id' => 'views_today',
+                            'label' => __('Views Today', 'statora-plus'),
+                            'value' => $summary['views24'],
+                            'type' => 'number',
+                        ],
+                    ],
+                ],
+                [
+                    'class' => 'statpl-overview-three',
+                    'items' => [
+                        [
+                            'id' => 'total_orders',
+                            'label' => __('Total Orders', 'statora-plus'),
+                            'value' => $summary['total_orders'],
+                            'type' => 'number',
+                        ],
+                        [
+                            'id' => 'orders',
+                            'label' => __('Net Orders', 'statora-plus'),
+                            'value' => $summary['orders'],
+                            'type' => 'number',
+                        ],
+                        [
+                            'id' => 'orders_today',
+                            'label' => __('Orders Today', 'statora-plus'),
+                            'value' => $summary['orders24'],
+                            'type' => 'number',
+                        ],
+                    ],
+                ],
+                [
+                    'class' => '',
+                    'items' => [
+                        [
+                            'id' => 'units',
+                            'label' => __('Units Sold', 'statora-plus'),
+                            'value' => $summary['units'],
+                            'type' => 'integer',
+                        ],
+                        [
+                            'id' => 'units_today',
+                            'label' => __('Units Sold Today', 'statora-plus'),
+                            'value' => $summary['units24'],
+                            'type' => 'integer',
+                        ],
+                    ],
+                ],
+                [
+                    'class' => '',
+                    'items' => [
+                        [
+                            'id' => 'revenue',
+                            'label' => __('Revenue Excluding Tax', 'statora-plus'),
+                            'value' => $summary['revenue'],
+                            'type' => 'currency',
+                        ],
+                        [
+                            'id' => 'revenue_today',
+                            'label' => __('Revenue Today', 'statora-plus'),
+                            'value' => $summary['revenue24'],
+                            'type' => 'currency',
+                        ],
+                    ],
+                ],
+                [
+                    'class' => '',
+                    'items' => [
+                        [
+                            'id' => 'cancelled',
+                            'label' => __('Cancellations', 'statora-plus'),
+                            'value' => $summary['cancelled'],
+                            'type' => 'number',
+                        ],
+                        [
+                            'id' => 'cancelled_today',
+                            'label' => __('Cancellations Today', 'statora-plus'),
+                            'value' => $summary['cancelled24'],
+                            'type' => 'number',
+                        ],
+                    ],
+                ],
+                [
+                    'class' => '',
+                    'items' => [
+                        [
+                            'id' => 'refunds',
+                            'label' => __('Refunds', 'statora-plus'),
+                            'value' => $summary['refunds'],
+                            'type' => 'number',
+                        ],
+                        [
+                            'id' => 'refunds_today',
+                            'label' => __('Refunds Today', 'statora-plus'),
+                            'value' => $summary['refunds24'],
+                            'type' => 'number',
+                        ],
+                    ],
+                ],
             ];
+
             echo '<div class="statpl-overview-rows">';
             foreach ($metric_rows as $metric_row) {
-                echo '<div class="statpl-overview-row '.esc_attr($metric_row['class']).'">';
-                foreach ($metric_row['items'] as $label=>$value) {
-                    $is_unit_count = in_array($label, ['Πωληθέντα τεμάχια', 'Πωληθέντα τεμάχια σήμερα'], true);
-                    $formatted = (strpos($label, 'Έσοδα') === 0) ? wc_price((float)$value) : number_format_i18n($is_unit_count ? (int) round((float)$value) : $value, $is_unit_count ? 0 : (is_float($value) ? 2 : 0));
-                    echo '<div class="statpl-overview-item"><div class="statpl-overview-label">'.esc_html($label).'</div><strong class="statpl-overview-value">'.wp_kses_post($formatted).'</strong></div>';
+                echo '<div class="statpl-overview-row ' . esc_attr($metric_row['class']) . '">';
+                foreach ($metric_row['items'] as $metric) {
+                    if ($metric['type'] === 'currency') {
+                        $formatted = wc_price((float) $metric['value']);
+                    } elseif ($metric['type'] === 'integer') {
+                        $formatted = number_format_i18n((int) round((float) $metric['value']), 0);
+                    } else {
+                        $formatted = number_format_i18n(
+                            $metric['value'],
+                            is_float($metric['value']) ? 2 : 0
+                        );
+                    }
+
+                    echo '<div class="statpl-overview-item"><div class="statpl-overview-label">' . esc_html($metric['label']) . '</div><strong class="statpl-overview-value">' . wp_kses_post($formatted) . '</strong></div>';
                 }
                 echo '</div>';
             }
             echo '</div>';
-            echo '<div class="statpl-overview-notes"><p class="statpl-overview-note"><strong>Συνολικές παραγγελίες:</strong> Όλες οι παραγγελίες που έχουν δημιουργηθεί.</p><p class="statpl-overview-note"><strong>Καθαρές παραγγελίες:</strong> Παραγγελίες σε επεξεργασία ή ολοκληρωμένες, χωρίς ακύρωση ή πλήρη επιστροφή.</p><p class="statpl-overview-note"><strong>Παραγγελίες σήμερα:</strong> Καθαρές παραγγελίες που δημιουργήθηκαν σήμερα.</p><p class="statpl-overview-note"><strong>Πωληθέντα τεμάχια:</strong> Τεμάχια παραγγελιών που έχουν ολοκληρωθεί από τον καταστηματάρχη.</p><p class="statpl-overview-note"><strong>Έσοδα:</strong> Αναγνωρίζονται όταν η παραγγελία μεταφερθεί σε Ολοκληρωμένη, μετά την παραλαβή από τον πελάτη. Η ημερήσια μέτρηση βασίζεται στην ημερομηνία ολοκλήρωσης.</p><p class="statpl-overview-note">Η συνολική εικόνα μετρά μία ακύρωση ανά παραγγελία και μία επιστροφή ανά εγγραφή επιστροφής χρημάτων στο WooCommerce. Στα στατιστικά ανά προϊόν, τα συμβάντα αποδίδονται στα προϊόντα που αφορούνται. Μια απλήρωτη ακύρωση, όπως παραγγελία αντικαταβολής που δεν πληρώθηκε, μετρά μόνο ως ακύρωση. Πλήρης χρηματική επιστροφή πριν η παραγγελία σημειωθεί ως Ολοκληρωμένη μετρά και ως επιστροφή χρημάτων και ως ακύρωση, εφόσον έχει καταγραφεί πληρωμή· δεν απαιτείται να έχουν καταχωριστεί οι επιστρεφόμενες ποσότητες. Πλήρης επιστροφή μετά την Ολοκλήρωση μετρά και ως επιστροφή χρημάτων και ως ακύρωση μόνο όταν έχει επιστραφεί ολόκληρο το ποσό και έχουν καταχωριστεί ως επιστραφείσες όλες οι ποσότητες των προϊόντων. Μερική επιστροφή μετρά ως επιστροφή χρημάτων, όχι ως ακύρωση.</p><p class="statpl-overview-note"><strong>Απόθεμα:</strong> Η δέσμευση και η μείωση αποθέματος γίνονται από το WooCommerce. Το Statora Plus δεν μεταβάλλει το απόθεμα· αναγνωρίζει πωληθέντα τεμάχια και έσοδα μόνο όταν η παραγγελία γίνει Ολοκληρωμένη.</p></div>'; 
+            
+            echo '<div class="statpl-overview-notes">';
+
+           echo '<p class="statpl-overview-note"><strong>' . esc_html__('Total Orders:', 'statora-plus') . '</strong> ' . esc_html__('All orders that have been created.', 'statora-plus') . '</p>';
+
+           echo '<p class="statpl-overview-note"><strong>' . esc_html__('Net Orders:', 'statora-plus') . '</strong> ' . esc_html__('Orders that are processing or completed, excluding cancelled or fully refunded orders.', 'statora-plus') . '</p>';
+
+           echo '<p class="statpl-overview-note"><strong>' . esc_html__('Orders Today:', 'statora-plus') . '</strong> ' . esc_html__('Net orders created today.', 'statora-plus') . '</p>';
+
+           echo '<p class="statpl-overview-note"><strong>' . esc_html__('Units Sold:', 'statora-plus') . '</strong> ' . esc_html__('Items from orders marked as completed by the store owner.', 'statora-plus') . '</p>';
+
+           echo '<p class="statpl-overview-note"><strong>' . esc_html__('Revenue:', 'statora-plus') . '</strong> ' . esc_html__('Revenue is recognized when an order is marked as Completed, after the customer has received it. Daily figures are based on the completion date.', 'statora-plus') . '</p>'; 
+
+           echo '<p class="statpl-overview-note">' . esc_html__('The overview counts one cancellation per order and one refund per WooCommerce refund record. In product statistics, events are attributed to the products they concern. An unpaid cancellation, such as an unpaid cash-on-delivery order, counts only as a cancellation. A full monetary refund before an order is marked as Completed counts as both a refund and a cancellation, provided a payment was recorded; returned quantities do not need to have been entered. A full refund after completion counts as both a refund and a cancellation only when the entire amount has been refunded and all product quantities have been recorded as refunded. A partial refund counts as a refund, not as a cancellation.', 'statora-plus') . '</p>';
+
+           echo '<p class="statpl-overview-note"><strong>' . esc_html__('Stock:', 'statora-plus') . '</strong> ' . esc_html__('Stock reservation and reduction are handled by WooCommerce. Statora Plus does not modify stock; it recognizes units sold and revenue only when an order is marked as Completed.', 'statora-plus') . '</p>';
+
+           echo '</div>';
+
         } else {
         echo '<div class="statpl-metrics-toolbar">';
-        echo '<form method="get" class="statpl-sort-form"><input type="hidden" name="page" value="statpl-product-metrics"><input type="hidden" name="view" value="products"><input type="hidden" name="s" value="'.esc_attr($search).'"><label for="statpl-sort">Ταξινόμηση</label><select id="statpl-sort" name="sort">';
-        $sort_labels = ['date_desc'=>'Τελευταία προσθήκη','date_asc'=>'Παλαιότερη προσθήκη','title_asc'=>'Αλφαβητικά Α–Ω','title_desc'=>'Αλφαβητικά Ω–Α','views_desc'=>'Περισσότερες προβολές','views24_desc'=>'Περισσότερες προβολές σήμερα','orders_desc'=>'Περισσότερες παραγγελίες','orders24_desc'=>'Περισσότερες παραγγελίες σήμερα','units_desc'=>'Περισσότερα πωληθέντα τεμάχια','units24_desc'=>'Περισσότερα πωληθέντα τεμάχια σήμερα','revenue_desc'=>'Περισσότερα έσοδα','revenue24_desc'=>'Περισσότερα έσοδα σήμερα','cancelled_desc'=>'Περισσότερες ακυρώσεις','cancelled24_desc'=>'Περισσότερες ακυρώσεις σήμερα','refunds_desc'=>'Περισσότερες επιστροφές','refunds24_desc'=>'Περισσότερες επιστροφές σήμερα'];
-        if ($sort_choice === 'custom') echo '<option value="custom" selected>Ταξινόμηση από στήλη</option>';
+        echo '<form method="get" class="statpl-sort-form"><input type="hidden" name="page" value="statpl-product-metrics"><input type="hidden" name="view" value="products"><input type="hidden" name="s" value="'.esc_attr($search).'"><label for="statpl-sort">' . esc_html__('Sort By', 'statora-plus') . '</label><select id="statpl-sort" name="sort">';
+        $sort_labels = [
+            'date_desc' => __('Newest First', 'statora-plus'),
+            'date_asc' => __('Oldest First', 'statora-plus'),
+            'title_asc' => __('Alphabetical A–Z', 'statora-plus'),
+            'title_desc' => __('Alphabetical Z–A', 'statora-plus'),
+            'views_desc' => __('Most Views', 'statora-plus'),
+            'views24_desc' => __('Most Views Today', 'statora-plus'),
+            'orders_desc' => __('Most Orders', 'statora-plus'),
+            'orders24_desc' => __('Most Orders Today', 'statora-plus'),
+            'units_desc' => __('Most Units Sold', 'statora-plus'),
+            'units24_desc' => __('Most Units Sold Today', 'statora-plus'),
+            'revenue_desc' => __('Highest Revenue', 'statora-plus'),
+            'revenue24_desc' => __('Highest Revenue Today', 'statora-plus'),
+            'cancelled_desc' => __('Most Cancellations', 'statora-plus'),
+            'cancelled24_desc' => __('Most Cancellations Today', 'statora-plus'),
+            'refunds_desc' => __('Most Refunds', 'statora-plus'),
+            'refunds24_desc' => __('Most Refunds Today', 'statora-plus'),
+        ];
+        if ($sort_choice === 'custom') echo '<option value="custom" selected>' . esc_html__('Sort by Column', 'statora-plus') . '</option>';
         foreach ($sort_labels as $sort_value=>$sort_label) echo '<option value="'.esc_attr($sort_value).'"'.selected($sort_choice,$sort_value,false).'>'.esc_html($sort_label).'</option>';
-        echo '</select><input type="submit" class="button" value="Εφαρμογή"></form>';
+        echo '</select><input type="submit" class="button" value="' . esc_attr__('Apply', 'statora-plus') . '"></form>';
         echo '<form method="get" class="statpl-metrics-search"><input type="hidden" name="page" value="statpl-product-metrics"><input type="hidden" name="view" value="products">';
         if ($sort_choice === 'custom') echo '<input type="hidden" name="orderby" value="'.esc_attr($orderby).'"><input type="hidden" name="order" value="'.esc_attr(strtolower($order)).'">';
         else echo '<input type="hidden" name="sort" value="'.esc_attr($sort_choice).'">';
-        echo '<label class="screen-reader-text" for="statpl-search">Αναζήτηση προϊόντων</label><input id="statpl-search" type="search" name="s" value="'.esc_attr($search).'" placeholder="Όνομα ή SKU προϊόντος"><input type="submit" class="button" value="Αναζήτηση"></form>';
+        echo '<label class="screen-reader-text" for="statpl-search">' . esc_html__('Search Products', 'statora-plus') . '</label><input id="statpl-search" type="search" name="s" value="' . esc_attr($search) . '" placeholder="' . esc_attr__('Product Name or SKU', 'statora-plus') . '"><input type="submit" class="button" value="' . esc_attr__('	Search', 'statora-plus') . '"></form>';
         echo '</div>';
         echo '<div class="statpl-table-scroll"><table class="widefat striped"><thead><tr>';
-        $columns = ['Προϊόν'=>'title','Απόθεμα'=>'stock','Προβολές'=>'views','Προβολές σήμερα'=>'views24','Παραγγελίες'=>'orders','Παραγγελίες σήμερα'=>'orders24','Πωληθέντα τεμάχια'=>'units','Πωληθέντα τεμάχια σήμερα'=>'units24','Έσοδα'=>'revenue','Έσοδα σήμερα'=>'revenue24','Ακυρώσεις'=>'cancelled','Ακυρώσεις σήμερα'=>'cancelled24','Επιστροφές χρημάτων'=>'refunds','Επιστροφές σήμερα'=>'refunds24'];
+        $columns = [
+          __('Product', 'statora-plus') => 'title',
+          __('Stock', 'statora-plus') => 'stock',
+          __('Views', 'statora-plus') => 'views',
+          __('Views Today', 'statora-plus') => 'views24',
+          __('Orders', 'statora-plus') => 'orders',
+          __('Orders Today', 'statora-plus') => 'orders24',
+          __('Units Sold', 'statora-plus') => 'units',
+          __('Units Sold Today', 'statora-plus') => 'units24',
+          __('Revenue', 'statora-plus') => 'revenue',
+          __('Revenue Today', 'statora-plus') => 'revenue24',
+          __('Cancellations', 'statora-plus') => 'cancelled',
+          __('Cancellations Today', 'statora-plus') => 'cancelled24',
+          __('Refunds', 'statora-plus') => 'refunds',
+          __('Refunds Today', 'statora-plus') => 'refunds24',
+        ];
         foreach ($columns as $label=>$key) {
             $next_order = ($orderby === $key && $order === 'ASC') ? 'desc' : 'asc';
             $url = add_query_arg(['page'=>'statpl-product-metrics','s'=>$search,'orderby'=>$key,'order'=>$next_order,'view'=>'products','paged'=>1], admin_url('admin.php'));
@@ -10494,7 +10687,7 @@ if (false === $sku_ids) {
             echo '<th><a href="'.esc_url($url).'">'.esc_html($label.$arrow).'</a></th>';
         }
         echo '</tr></thead><tbody>';
-        if (!$visible_rows) echo '<tr><td colspan="14">Δεν βρέθηκαν προϊόντα.</td></tr>';
+        if (!$visible_rows) echo '<tr><td colspan="14">' . esc_html__('No products found.', 'statora-plus') . '</td></tr>';
         foreach ($visible_rows as $r) {
             echo '<tr><td><a class="statpl-product-title" href="'.esc_url($r['edit_url']).'">'.esc_html($r['title']).'</a>';
             if (!empty($r['product_visibility'])) {
@@ -10509,10 +10702,10 @@ if (false === $sku_ids) {
                     // Zero quantity with backorders allowed remains purchasable.
                     echo '<td>0</td>';
                 } else {
-                    echo '<td>Εξαντλημένο</td>';
+                    echo '<td>' . esc_html__('Out of Stock', 'statora-plus') . '</td>';
                 }
             } else {
-                echo '<td><span class="statpl-stock-not-tracked">Δεν γίνεται διαχείριση αποθέματος</span></td>';
+                echo '<td><span class="statpl-stock-not-tracked">' . esc_html__('Stock Management Is Disabled', 'statora-plus') . '</span></td>';
             }
             echo '<td>'.esc_html(number_format_i18n($r['views'])).'</td><td>'.esc_html(number_format_i18n($r['views24'])).'</td>';
             foreach (['orders','orders24'] as $k) echo '<td>'.esc_html(number_format_i18n($r[$k])).'</td>';
@@ -10524,7 +10717,7 @@ if (false === $sku_ids) {
         echo '</tbody></table></div>';
         if ($pages > 1) echo '<div class="tablenav"><div class="tablenav-pages">'.wp_kses_post(paginate_links(['base'=>add_query_arg(['page'=>'statpl-product-metrics','view'=>'products','s'=>$search,'orderby'=>$orderby,'order'=>strtolower($order),'paged'=>'%#%'],admin_url('admin.php')),'format'=>'','current'=>$page,'total'=>$pages,'prev_text'=>'‹','next_text'=>'›'])).'</div></div>';
         }
-        echo '<p><small>Τα στοιχεία προορίζονται για παρακολούθηση και ανάλυση προϊόντων, όχι ως λογιστική αναφορά.</small></p>'.'</div>'; 
+        echo '<p><small>' . esc_html__('This data is intended for product monitoring and analysis, not as an accounting report.', 'statora-plus') . '</small></p></div>'; 
     }
 }
 STATPL_Core::instance();

@@ -1,0 +1,488 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-16 00:36+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: statora-plus.php:227
+msgid "You are not allowed to perform this action."
+msgstr ""
+
+#: statora-plus.php:233
+msgid "Invalid data retention option."
+msgstr ""
+
+#: statora-plus.php:240
+msgid "Invalid deactivation destination."
+msgstr ""
+
+#: statora-plus.php:246
+msgid "This action does not apply to Statora Plus."
+msgstr ""
+
+#: statora-plus.php:782
+msgid "Historical Data Processing"
+msgstr ""
+
+#: statora-plus.php:783
+msgid ""
+"The initial import of historical product views is in progress. Statistics "
+"may be incomplete until the process is finished."
+msgstr ""
+
+#: statora-plus.php:786 statora-plus.php:790 statora-plus.php:794
+#: statora-plus.php:798
+msgid "Statora Plus is ready!"
+msgstr ""
+
+#: statora-plus.php:787
+msgid ""
+"The import of previously recorded product views for your store has been "
+"completed successfully."
+msgstr ""
+
+#: statora-plus.php:791
+msgid ""
+"The import of previously recorded product views for your store was partially "
+"completed."
+msgstr ""
+
+#: statora-plus.php:795
+msgid "No previously recorded product views were available for import."
+msgstr ""
+
+#: statora-plus.php:799
+msgid ""
+"Your historical product views could not be imported due to a technical issue."
+msgstr ""
+
+#: statora-plus.php:805
+msgid "Dismiss notification"
+msgstr ""
+
+#: statora-plus.php:811
+msgid "Statora Plus will now independently track your product views."
+msgstr ""
+
+#: statora-plus.php:813
+msgid "From now on, Statora Plus independently tracks new product views."
+msgstr ""
+
+#: statora-plus.php:815
+msgid "Statora Plus continues to independently track new product views."
+msgstr ""
+
+#: statora-plus.php:817
+msgid "No further action is required from you."
+msgstr ""
+
+#: statora-plus.php:820
+msgid "More information"
+msgstr ""
+
+#: statora-plus.php:828
+msgid "You are not allowed to view this page."
+msgstr ""
+
+#: statora-plus.php:843
+msgid "Initial Setup and View History"
+msgstr ""
+
+#: statora-plus.php:845
+msgid ""
+"A historical view source could not be fully read. Statora Plus continues to "
+"independently track new product views."
+msgstr ""
+
+#: statora-plus.php:848
+msgid "Its historical data could not be read."
+msgstr ""
+
+#: statora-plus.php:851
+msgid ""
+"The import was partially completed. Successfully imported records have been "
+"retained, and independent tracking continues."
+msgstr ""
+
+#: statora-plus.php:854
+msgid ""
+"The detailed report is temporarily unavailable. Store statistics are not "
+"affected."
+msgstr ""
+
+#: statora-plus.php:857
+msgid "Summary of historical product view import results."
+msgstr ""
+
+#: statora-plus.php:859
+msgid "Source"
+msgstr ""
+
+#: statora-plus.php:860
+msgid "Eligible Records"
+msgstr ""
+
+#: statora-plus.php:861
+msgid "Imported"
+msgstr ""
+
+#: statora-plus.php:862
+msgid "Not Imported"
+msgstr ""
+
+#: statora-plus.php:863
+msgid "Pending Retry"
+msgstr ""
+
+#: statora-plus.php:864
+msgid "Resolved After Retry"
+msgstr ""
+
+#: statora-plus.php:865
+msgid "Permanent Failures"
+msgstr ""
+
+#: statora-plus.php:866
+msgid "Failure Reason"
+msgstr ""
+
+#: statora-plus.php:869
+msgid "No historical data is available to report."
+msgstr ""
+
+#: statora-plus.php:872
+msgid "Some records could not be imported after multiple retry attempts."
+msgstr ""
+
+#: statora-plus.php:877
+msgid "Understanding the Results"
+msgstr ""
+
+#: statora-plus.php:878
+msgid ""
+"Some historical records could not be imported. Successfully imported records "
+"have been retained, and Statora Plus continues to independently track new "
+"views as usual."
+msgstr ""
+
+#: statora-plus.php:880
+msgid ""
+"This report contains aggregated results only. No personal visitor "
+"information is stored or displayed."
+msgstr ""
+
+#: statora-plus.php:2084
+msgid "WooCommerce is not active. Product/order statistics are unavailable."
+msgstr ""
+
+#: statora-plus.php:2286
+msgid "Deactivate Statora Plus"
+msgstr ""
+
+#: statora-plus.php:2287
+msgid "What would you like to do with Statora Plus statistics and data?"
+msgstr ""
+
+#: statora-plus.php:2288
+msgid "Yes, retain all data"
+msgstr ""
+
+#: statora-plus.php:2289
+msgid "No, delete all data"
+msgstr ""
+
+#: statora-plus.php:2290
+msgid "Cancel"
+msgstr ""
+
+#: statora-plus.php:2291
+msgid "Deletion cannot be undone."
+msgstr ""
+
+#: statora-plus.php:10242
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: statora-plus.php:10244 statora-plus.php:10477
+msgid "Overview"
+msgstr ""
+
+#: statora-plus.php:10244 statora-plus.php:10477
+msgid "Product Statistics"
+msgstr ""
+
+#: statora-plus.php:10452
+msgid "Private"
+msgstr ""
+
+#: statora-plus.php:10453
+msgid "Draft"
+msgstr ""
+
+#: statora-plus.php:10454
+msgid "Pending"
+msgstr ""
+
+#: statora-plus.php:10481
+msgid "Store Overview Statistics"
+msgstr ""
+
+#: statora-plus.php:10489
+msgid "Products"
+msgstr ""
+
+#: statora-plus.php:10495 statora-plus.php:10672
+msgid "Views"
+msgstr ""
+
+#: statora-plus.php:10501 statora-plus.php:10673
+msgid "Views Today"
+msgstr ""
+
+#: statora-plus.php:10512
+msgid "Total Orders"
+msgstr ""
+
+#: statora-plus.php:10518
+msgid "Net Orders"
+msgstr ""
+
+#: statora-plus.php:10524 statora-plus.php:10675
+msgid "Orders Today"
+msgstr ""
+
+#: statora-plus.php:10535 statora-plus.php:10676
+msgid "Units Sold"
+msgstr ""
+
+#: statora-plus.php:10541 statora-plus.php:10677
+msgid "Units Sold Today"
+msgstr ""
+
+#: statora-plus.php:10552
+msgid "Revenue Excluding Tax"
+msgstr ""
+
+#: statora-plus.php:10558 statora-plus.php:10679
+msgid "Revenue Today"
+msgstr ""
+
+#: statora-plus.php:10569 statora-plus.php:10680
+msgid "Cancellations"
+msgstr ""
+
+#: statora-plus.php:10575 statora-plus.php:10681
+msgid "Cancellations Today"
+msgstr ""
+
+#: statora-plus.php:10586 statora-plus.php:10682
+msgid "Refunds"
+msgstr ""
+
+#: statora-plus.php:10592 statora-plus.php:10683
+msgid "Refunds Today"
+msgstr ""
+
+#: statora-plus.php:10623
+msgid "Total Orders:"
+msgstr ""
+
+#: statora-plus.php:10623
+msgid "All orders that have been created."
+msgstr ""
+
+#: statora-plus.php:10625
+msgid "Net Orders:"
+msgstr ""
+
+#: statora-plus.php:10625
+msgid ""
+"Orders that are processing or completed, excluding cancelled or fully "
+"refunded orders."
+msgstr ""
+
+#: statora-plus.php:10627
+msgid "Orders Today:"
+msgstr ""
+
+#: statora-plus.php:10627
+msgid "Net orders created today."
+msgstr ""
+
+#: statora-plus.php:10629
+msgid "Units Sold:"
+msgstr ""
+
+#: statora-plus.php:10629
+msgid "Items from orders marked as completed by the store owner."
+msgstr ""
+
+#: statora-plus.php:10631
+msgid "Revenue:"
+msgstr ""
+
+#: statora-plus.php:10631
+msgid ""
+"Revenue is recognized when an order is marked as Completed, after the "
+"customer has received it. Daily figures are based on the completion date."
+msgstr ""
+
+#: statora-plus.php:10633
+msgid ""
+"The overview counts one cancellation per order and one refund per "
+"WooCommerce refund record. In product statistics, events are attributed to "
+"the products they concern. An unpaid cancellation, such as an unpaid cash-on-"
+"delivery order, counts only as a cancellation. A full monetary refund before "
+"an order is marked as Completed counts as both a refund and a cancellation, "
+"provided a payment was recorded; returned quantities do not need to have "
+"been entered. A full refund after completion counts as both a refund and a "
+"cancellation only when the entire amount has been refunded and all product "
+"quantities have been recorded as refunded. A partial refund counts as a "
+"refund, not as a cancellation."
+msgstr ""
+
+#: statora-plus.php:10635
+msgid "Stock:"
+msgstr ""
+
+#: statora-plus.php:10635
+msgid ""
+"Stock reservation and reduction are handled by WooCommerce. Statora Plus "
+"does not modify stock; it recognizes units sold and revenue only when an "
+"order is marked as Completed."
+msgstr ""
+
+#: statora-plus.php:10641
+msgid "Sort By"
+msgstr ""
+
+#: statora-plus.php:10643
+msgid "Newest First"
+msgstr ""
+
+#: statora-plus.php:10644
+msgid "Oldest First"
+msgstr ""
+
+#: statora-plus.php:10645
+msgid "Alphabetical A–Z"
+msgstr ""
+
+#: statora-plus.php:10646
+msgid "Alphabetical Z–A"
+msgstr ""
+
+#: statora-plus.php:10647
+msgid "Most Views"
+msgstr ""
+
+#: statora-plus.php:10648
+msgid "Most Views Today"
+msgstr ""
+
+#: statora-plus.php:10649
+msgid "Most Orders"
+msgstr ""
+
+#: statora-plus.php:10650
+msgid "Most Orders Today"
+msgstr ""
+
+#: statora-plus.php:10651
+msgid "Most Units Sold"
+msgstr ""
+
+#: statora-plus.php:10652
+msgid "Most Units Sold Today"
+msgstr ""
+
+#: statora-plus.php:10653
+msgid "Highest Revenue"
+msgstr ""
+
+#: statora-plus.php:10654
+msgid "Highest Revenue Today"
+msgstr ""
+
+#: statora-plus.php:10655
+msgid "Most Cancellations"
+msgstr ""
+
+#: statora-plus.php:10656
+msgid "Most Cancellations Today"
+msgstr ""
+
+#: statora-plus.php:10657
+msgid "Most Refunds"
+msgstr ""
+
+#: statora-plus.php:10658
+msgid "Most Refunds Today"
+msgstr ""
+
+#: statora-plus.php:10660
+msgid "Sort by Column"
+msgstr ""
+
+#: statora-plus.php:10662
+msgid "Apply"
+msgstr ""
+
+#: statora-plus.php:10666
+msgid "Search Products"
+msgstr ""
+
+#: statora-plus.php:10666
+msgid "Product Name or SKU"
+msgstr ""
+
+#: statora-plus.php:10666
+msgid "\tSearch"
+msgstr ""
+
+#: statora-plus.php:10670
+msgid "Product"
+msgstr ""
+
+#: statora-plus.php:10671
+msgid "Stock"
+msgstr ""
+
+#: statora-plus.php:10674
+msgid "Orders"
+msgstr ""
+
+#: statora-plus.php:10678
+msgid "Revenue"
+msgstr ""
+
+#: statora-plus.php:10692
+msgid "No products found."
+msgstr ""
+
+#: statora-plus.php:10707
+msgid "Out of Stock"
+msgstr ""
+
+#: statora-plus.php:10710
+msgid "Stock Management Is Disabled"
+msgstr ""
+
+#: statora-plus.php:10722
+msgid ""
+"This data is intended for product monitoring and analysis, not as an "
+"accounting report."
+msgstr ""
