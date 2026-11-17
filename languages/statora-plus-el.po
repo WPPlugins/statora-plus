@@ -272,7 +272,7 @@ msgstr "Ακυρώσεις σήμερα"
 
 #: statora-plus.php:10586 statora-plus.php:10682
 msgid "Refunds"
-msgstr "Επιστροφές χρημάτων"
+msgstr "Επιστροφές"
 
 #: statora-plus.php:10592 statora-plus.php:10683
 msgid "Refunds Today"
@@ -392,11 +392,11 @@ msgstr "Περισσότερες ακυρώσεις σήμερα"
 
 #: statora-plus.php:10657
 msgid "Most Refunds"
-msgstr "Περισσότερες επιστροφές"
+msgstr "Περισσότερες επιστροφές χρημάτων"
 
 #: statora-plus.php:10658
 msgid "Most Refunds Today"
-msgstr "Περισσότερες επιστροφές σήμερα"
+msgstr "Περισσότερες επιστροφές χρημάτων σήμερα"
 
 #: statora-plus.php:10660
 msgid "Sort by Column"
@@ -449,3 +449,19 @@ msgstr "Δεν γίνεται διαχείριση αποθέματος"
 #: statora-plus.php:10722
 msgid "This data is intended for product monitoring and analysis, not as an accounting report."
 msgstr "Τα στοιχεία προορίζονται για παρακολούθηση και ανάλυση προϊόντων, όχι ως λογιστική αναφορά."
+
+#: statora-plus.php:10689
+msgid "Number of WooCommerce refund records attributed to this product."
+msgstr "Αριθμός εγγραφών επιστροφής χρημάτων του WooCommerce που αντιστοιχούν σε αυτό το προϊόν."
+
+#: statora-plus.php:10691
+msgid "Number of WooCommerce refund records attributed to this product today."
+msgstr "Αριθμός εγγραφών επιστροφής χρημάτων του WooCommerce που αντιστοιχούν σε αυτό το προϊόν και καταγράφηκαν σήμερα."
+
+#: statora-plus.php:10584
+msgid "Total Refunds"
+msgstr "Συνολικές Επιστροφές Χρημάτων"
+
+#: statora-plus.php:10590
+msgid "Total Refunds Today"
+msgstr "Συνολικές Επιστροφές Χρημάτων σήμερα"

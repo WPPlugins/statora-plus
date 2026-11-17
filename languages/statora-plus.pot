@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 00:36+0200\n"
+"POT-Creation-Date: 2026-11-17 22:55+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -485,4 +485,22 @@ msgstr ""
 msgid ""
 "This data is intended for product monitoring and analysis, not as an "
 "accounting report."
+msgstr ""
+
+
+
+#: statora-plus.php:10689
+msgid "Number of WooCommerce refund records attributed to this product."
+msgstr ""
+
+#: statora-plus.php:10691
+msgid "Number of WooCommerce refund records attributed to this product today."
+msgstr ""
+
+#: statora-plus.php:10584
+msgid "Total Refunds"
+msgstr ""
+
+#: statora-plus.php:10590
+msgid "Total Refunds Today"
 msgstr ""

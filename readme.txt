@@ -4,7 +4,7 @@ Tags: woocommerce, analytics, statistics, reports, stats
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.11.49
+Stable tag: 0.11.50
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,11 +75,12 @@ Statora Plus uses WooCommerce order and refund records. Store overview figures c
 
 No. Return statistics are based on WooCommerce refund records and the refunded quantities recorded in the order. Statora Plus does not independently verify the physical receipt of returned products.
 
-= Is the administration interface available in English? =
-
-Yes. The administration interface is available in English and Greek. The displayed language follows your WordPress site language.
-
 == Changelog ==
+
+= 0.11.50 =
+* Align Greek search and refund-sorting terminology.
+* Widen the product search field for better placeholder visibility.
+* Clarify product refund columns with concise labels and explanatory tooltips.
 
 = 0.11.49 =
 * Add English as the plugin's default language.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Statora Plus
  * Description: View key WooCommerce product statistics in one clear dashboard.
- * Version: 0.11.49
+ * Version: 0.11.50
  * Author: Panagiotis Pavlidis
  * Author URI: https://gr.linkedin.com/in/frozenfiregr
  * Requires at least: 6.0
@@ -164,7 +164,7 @@ if (!interface_exists('STATPL_Historical_View_Adapter')) {
 }
 
 final class STATPL_Core {
-    const VERSION = '0.11.48';
+    const VERSION = '0.11.50';
     const VIEW_IMPORT_SCHEMA_VERSION = '1.0.0';
     const VIEW_IMPORT_STATE_SCHEMA_VERSION = '1.1.0';
     const VIEW_IMPORT_EVENTS_SCHEMA_VERSION = '1.3.0';
@@ -2370,7 +2370,7 @@ STATPL_DEACTIVATION_JS;
         .statpl-metrics-wrap .notice-success.inline p{color:#263b8f}
         .statpl-metrics-wrap .statpl-overview-note{color:#505b6b}
         .statpl-history-notice{position:relative;box-sizing:border-box;margin:15px 0;padding:14px 42px 14px 14px;border:1px solid #c5e2a9;border-radius:6px;background:#DDF2C8;color:#000}.statpl-history-notice-importing{background:#D9EEFF;border-color:#b8dcf5}.statpl-history-notice-icon{color:#2271b1;margin-right:6px;vertical-align:middle}.statpl-history-notice p{margin:8px 0;color:#000}.statpl-history-notice strong{color:#000}.statpl-history-notice-close{position:absolute;top:5px;right:8px;padding:0 5px;border:0;background:transparent;color:#44515e;font-size:22px;line-height:1.2;cursor:pointer}.statpl-history-report-link{display:inline-block;margin-top:3px;color:#0073aa;text-decoration:none}.statpl-history-report-link:hover{text-decoration:underline}
-        .statpl-metrics-wrap .statpl-metrics-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0 12px}.statpl-metrics-wrap .statpl-sort-form{display:flex;align-items:center;gap:8px}.statpl-metrics-wrap .statpl-metrics-search{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0}.statpl-metrics-wrap .statpl-metrics-search input[type=search]{width:min(375px,100%)}.statpl-metrics-wrap .statpl-metrics-search input[type=submit],.statpl-metrics-wrap .button-primary{background:#3155F5!important;border-color:#3155F5!important;color:#fff!important}
+        .statpl-metrics-wrap .statpl-metrics-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0 12px}.statpl-metrics-wrap .statpl-sort-form{display:flex;align-items:center;gap:8px}.statpl-metrics-wrap .statpl-metrics-search{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0}.statpl-metrics-wrap .statpl-metrics-search input[type=search]{width:240px;min-width:0;max-width:100%;flex:0 1 240px;box-sizing:border-box}.statpl-metrics-wrap .statpl-metrics-search input[type=submit],.statpl-metrics-wrap .button-primary{background:#3155F5!important;border-color:#3155F5!important;color:#fff!important}
         .statpl-metrics-wrap .widefat{border-color:#c9d7ff;border-collapse:separate;border-spacing:0}
         .statpl-metrics-wrap .widefat thead th{background:#3155F5;color:#fff;border-color:#3155F5;padding:9px 8px;vertical-align:middle;line-height:1.3;font-weight:600;text-align:center}
         .statpl-metrics-wrap .widefat thead th:first-child,.statpl-metrics-wrap .widefat tbody td:first-child{text-align:left}
@@ -10581,13 +10581,13 @@ if (false === $sku_ids) {
                     'items' => [
                         [
                             'id' => 'refunds',
-                            'label' => __('Refunds', 'statora-plus'),
+                            'label' => __('Total Refunds', 'statora-plus'),
                             'value' => $summary['refunds'],
                             'type' => 'number',
                         ],
                         [
                             'id' => 'refunds_today',
-                            'label' => __('Refunds Today', 'statora-plus'),
+                            'label' => __('Total Refunds Today', 'statora-plus'),
                             'value' => $summary['refunds24'],
                             'type' => 'number',
                         ],
@@ -10684,7 +10684,13 @@ if (false === $sku_ids) {
             $next_order = ($orderby === $key && $order === 'ASC') ? 'desc' : 'asc';
             $url = add_query_arg(['page'=>'statpl-product-metrics','s'=>$search,'orderby'=>$key,'order'=>$next_order,'view'=>'products','paged'=>1], admin_url('admin.php'));
             $arrow = $orderby === $key ? ($order === 'ASC' ? ' ↑' : ' ↓') : '';
-            echo '<th><a href="'.esc_url($url).'">'.esc_html($label.$arrow).'</a></th>';
+            $tooltip = '';
+            if ($key === 'refunds') {
+                $tooltip = __('Number of WooCommerce refund records attributed to this product.', 'statora-plus');
+            } elseif ($key === 'refunds24') {
+                $tooltip = __('Number of WooCommerce refund records attributed to this product today.', 'statora-plus');
+            }
+            echo '<th><a href="' . esc_url($url) . '"' . ($tooltip !== '' ? ' title="' . esc_attr($tooltip) . '"' : '') . '>' . esc_html($label . $arrow) . '</a></th>'; 
         }
         echo '</tr></thead><tbody>';
         if (!$visible_rows) echo '<tr><td colspan="14">' . esc_html__('No products found.', 'statora-plus') . '</td></tr>';
