@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Statora Plus
  * Description: View key WooCommerce product statistics in one clear dashboard.
- * Version: 0.11.50
+ * Version: 0.11.52
  * Author: Panagiotis Pavlidis
  * Author URI: https://gr.linkedin.com/in/frozenfiregr
  * Requires at least: 6.0
@@ -164,7 +164,7 @@ if (!interface_exists('STATPL_Historical_View_Adapter')) {
 }
 
 final class STATPL_Core {
-    const VERSION = '0.11.50';
+    const VERSION = '0.11.52';
     const VIEW_IMPORT_SCHEMA_VERSION = '1.0.0';
     const VIEW_IMPORT_STATE_SCHEMA_VERSION = '1.1.0';
     const VIEW_IMPORT_EVENTS_SCHEMA_VERSION = '1.3.0';
@@ -2282,8 +2282,8 @@ private function maybe_upgrade_view_source_schema() {
             'endpoint' => admin_url('admin-post.php'),
             'nonce' => wp_create_nonce('statpl_prepare_deactivation'),
             'title' => __('Deactivate Statora Plus', 'statora-plus'),
-            'message' => __('What would you like to do with Statora Plus statistics and data?', 'statora-plus'),
-            'retain' => __('Yes, retain all data', 'statora-plus'),
+            'message' => __('Would you like to keep the statistics and data in case you reactivate Statora Plus in the future?', 'statora-plus'),
+            'retain' => __('Yes, keep all data', 'statora-plus'),
             'delete' => __('No, delete all data', 'statora-plus'),
             'cancel' => __('Cancel', 'statora-plus'),
             'warning' => __('Deletion cannot be undone.', 'statora-plus'),

@@ -175,11 +175,11 @@ msgid "Deactivate Statora Plus"
 msgstr "Απενεργοποίηση Statora Plus"
 
 #: statora-plus.php:2287
-msgid "What would you like to do with Statora Plus statistics and data?"
-msgstr "Τι θέλετε να γίνει με τα στατιστικά και τα δεδομένα του Statora Plus;"
+msgid "Would you like to keep the statistics and data in case you reactivate Statora Plus in the future?"
+msgstr "Θέλετε να διατηρήσετε τα στατιστικά και τα δεδομένα σε περίπτωση που ενεργοποιήσετε ξανά το Statora Plus στο μέλλον;"
 
 #: statora-plus.php:2288
-msgid "Yes, retain all data"
+msgid "Yes, keep all data"
 msgstr "Ναι, διατήρηση όλων των δεδομένων"
 
 #: statora-plus.php:2289

@@ -193,11 +193,11 @@ msgid "Deactivate Statora Plus"
 msgstr ""
 
 #: statora-plus.php:2287
-msgid "What would you like to do with Statora Plus statistics and data?"
+msgid "Would you like to keep the statistics and data in case you reactivate Statora Plus in the future?"
 msgstr ""
 
 #: statora-plus.php:2288
-msgid "Yes, retain all data"
+msgid "Yes, keep all data"
 msgstr ""
 
 #: statora-plus.php:2289
