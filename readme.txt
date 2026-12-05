@@ -4,7 +4,7 @@ Tags: woocommerce, analytics, statistics, reports, stats
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.11.52
+Stable tag: 0.11.54
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,10 @@ Statora Plus uses WooCommerce order and refund records. Store overview figures c
 No. Return statistics are based on WooCommerce refund records and the refunded quantities recorded in the order. Statora Plus does not independently verify the physical receipt of returned products.
 
 == Changelog ==
+
+= 0.11.54 =
+* Added a Statora Plus Pro promotional tab to the dashboard.
+
 
 = 0.11.52 =
 * Add Greek translations for the plugin deactivation confirmation prompt.

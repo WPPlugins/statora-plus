@@ -504,3 +504,51 @@ msgstr ""
 #: statora-plus.php:10590
 msgid "Total Refunds Today"
 msgstr ""
+
+
+msgid "Statora Plus Pro"
+msgstr ""
+
+
+msgid "Unlock more insights"
+msgstr ""
+
+
+msgid "Take your store analytics further with Statora Plus Pro"
+msgstr ""
+
+
+
+
+msgid "More detailed product analytics"
+msgstr ""
+
+
+msgid "Charts and reporting tools"
+msgstr ""
+
+
+msgid "PDF and Excel exports"
+msgstr ""
+
+
+msgid "Scheduled email reports"
+msgstr ""
+
+
+msgid "Explore Statora Plus Pro"
+msgstr ""
+
+
+msgid "Get Statora Plus Pro"
+msgstr ""
+
+
+msgid "Visit the product page to learn more about features and available licenses."
+msgstr ""
+
+msgid "Discover a more complete way to monitor your WooCommerce store performance. Statora Plus Pro helps you explore product data, follow sales trends and organize your analysis."
+msgstr ""
+
+msgid "Review product performance, keep track of your store’s key figures and create reports you can use in your day-to-day business management."
+msgstr ""

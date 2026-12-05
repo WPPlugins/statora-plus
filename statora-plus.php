@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Statora Plus
  * Description: View key WooCommerce product statistics in one clear dashboard.
- * Version: 0.11.52
+ * Version: 0.11.54
  * Author: Panagiotis Pavlidis
  * Author URI: https://gr.linkedin.com/in/frozenfiregr
  * Requires at least: 6.0
@@ -164,7 +164,7 @@ if (!interface_exists('STATPL_Historical_View_Adapter')) {
 }
 
 final class STATPL_Core {
-    const VERSION = '0.11.52';
+    const VERSION = '0.11.54';
     const VIEW_IMPORT_SCHEMA_VERSION = '1.0.0';
     const VIEW_IMPORT_STATE_SCHEMA_VERSION = '1.1.0';
     const VIEW_IMPORT_EVENTS_SCHEMA_VERSION = '1.3.0';
@@ -2369,6 +2369,26 @@ STATPL_DEACTIVATION_JS;
         .statpl-metrics-wrap .notice-success.inline{border-left-color:#3155F5;background:#f2f6ff}
         .statpl-metrics-wrap .notice-success.inline p{color:#263b8f}
         .statpl-metrics-wrap .statpl-overview-note{color:#505b6b}
+        .statpl-metrics-wrap .nav-tab-wrapper .statpl-pro-nav-tab{background:#3155F5;border-color:#3155F5;color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+        .statpl-metrics-wrap .nav-tab-wrapper .statpl-pro-nav-tab:hover,.statpl-metrics-wrap .nav-tab-wrapper .statpl-pro-nav-tab:focus{background:#2445df;color:#fff}
+        .statpl-metrics-wrap .nav-tab-wrapper .statpl-pro-nav-tab.nav-tab-active{background:#3155F5;border-color:#3155F5;color:#fff}
+        .statpl-pro-nav-badge{display:inline-block;padding:1px 5px;border-radius:3px;background:#fff;color:#3155F5;font-weight:800;line-height:1.45}
+        .statpl-pro-promo-logo{display:block;width:100%;max-width:760px;height:auto;margin:0 0 24px;border-radius:5px}
+        .statpl-pro-promo-body{max-width:720px;color:#505b6b;font-size:15px;line-height:1.65}
+        .statpl-pro-promo-body:last-of-type{margin-bottom:20px}
+        .statpl-pro-promo{box-sizing:border-box;max-width:980px;margin:28px 0;padding:34px;border:1px solid #dbe5ff;border-top:5px solid #3155F5;border-radius:10px;background:linear-gradient(135deg,#fff 0%,#f2f6ff 100%);box-shadow:0 8px 28px rgba(20,45,100,.07)}
+        .statpl-pro-promo-content{max-width:760px}
+        .statpl-pro-promo-eyebrow{display:inline-block;margin-bottom:10px;color:#3155F5;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+        .statpl-pro-promo h2{margin:0 0 14px;color:#17233f;font-size:26px;line-height:1.3}
+        .statpl-pro-promo-intro{max-width:680px;color:#505b6b;font-size:15px;line-height:1.65}
+        .statpl-pro-promo-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:22px 0 26px;padding:0;list-style:none}
+        .statpl-pro-promo-features li{position:relative;padding-left:25px;color:#263b8f;font-weight:600;line-height:1.5}
+        .statpl-pro-promo-features li:before{content:"✓";position:absolute;left:0;top:0;color:#3155F5;font-weight:800}
+        .statpl-pro-promo-actions{display:flex;flex-wrap:wrap;gap:10px}
+        .statpl-metrics-wrap .statpl-pro-promo-button{padding:7px 18px;background:#3155F5!important;border-color:#3155F5!important;color:#fff!important}
+        .statpl-pro-promo-button-secondary{padding:7px 18px;border-color:#3155F5!important;color:#3155F5!important;background:#fff!important}
+        .statpl-pro-promo-note{margin:18px 0 0;color:#646970;font-size:12px}
+        @media(max-width:600px){.statpl-pro-promo{padding:22px}.statpl-pro-promo h2{font-size:22px}.statpl-pro-promo-features{grid-template-columns:1fr}}
         .statpl-history-notice{position:relative;box-sizing:border-box;margin:15px 0;padding:14px 42px 14px 14px;border:1px solid #c5e2a9;border-radius:6px;background:#DDF2C8;color:#000}.statpl-history-notice-importing{background:#D9EEFF;border-color:#b8dcf5}.statpl-history-notice-icon{color:#2271b1;margin-right:6px;vertical-align:middle}.statpl-history-notice p{margin:8px 0;color:#000}.statpl-history-notice strong{color:#000}.statpl-history-notice-close{position:absolute;top:5px;right:8px;padding:0 5px;border:0;background:transparent;color:#44515e;font-size:22px;line-height:1.2;cursor:pointer}.statpl-history-report-link{display:inline-block;margin-top:3px;color:#0073aa;text-decoration:none}.statpl-history-report-link:hover{text-decoration:underline}
         .statpl-metrics-wrap .statpl-metrics-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0 12px}.statpl-metrics-wrap .statpl-sort-form{display:flex;align-items:center;gap:8px}.statpl-metrics-wrap .statpl-metrics-search{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0}.statpl-metrics-wrap .statpl-metrics-search input[type=search]{width:240px;min-width:0;max-width:100%;flex:0 1 240px;box-sizing:border-box}.statpl-metrics-wrap .statpl-metrics-search input[type=submit],.statpl-metrics-wrap .button-primary{background:#3155F5!important;border-color:#3155F5!important;color:#fff!important}
         .statpl-metrics-wrap .widefat{border-color:#c9d7ff;border-collapse:separate;border-spacing:0}
@@ -10238,8 +10258,50 @@ private function initialize_slimstat_view_import() {
     }
     public function render_page() {
         if (!current_user_can('manage_woocommerce')) wp_die(esc_html__('You do not have permission to access this page.', 'statora-plus'));
+
+        // Allow only the dashboard views supported by this page.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab selection; sanitized and allowlisted.
+        $view = isset($_GET['view']) ? sanitize_key(wp_unslash($_GET['view'])) : 'overview';
+        if (!in_array($view, ['overview', 'products', 'pro'], true)) {
+            $view = 'overview';
+        }
+
+        $overview_url = add_query_arg(['page' => 'statpl-product-metrics', 'view' => 'overview'], admin_url('admin.php'));
+        $products_url = add_query_arg(['page' => 'statpl-product-metrics', 'view' => 'products'], admin_url('admin.php'));
+        $pro_url = add_query_arg(['page' => 'statpl-product-metrics', 'view' => 'pro'], admin_url('admin.php'));
+
+        // The promotional page does not need to load or calculate store statistics.
+        if ($view === 'pro') {
+            echo '<div class="wrap statpl-metrics-wrap"><h1>Statora Plus</h1>';
+            echo '<nav class="nav-tab-wrapper">';
+            echo '<a class="nav-tab" href="' . esc_url($overview_url) . '">' . esc_html__('Overview', 'statora-plus') . '</a>';
+            echo '<a class="nav-tab" href="' . esc_url($products_url) . '">' . esc_html__('Product Statistics', 'statora-plus') . '</a>';
+            echo '<a class="nav-tab statpl-pro-nav-tab nav-tab-active" href="' . esc_url($pro_url) . '"><span class="statpl-pro-nav-name">Statora Plus</span><span class="statpl-pro-nav-badge">Pro</span></a>';
+            echo '</nav>';
+            echo '<section class="statpl-pro-promo" aria-labelledby="statpl-pro-promo-title">';
+            echo '<img class="statpl-pro-promo-logo" src="' . esc_url(plugins_url('assets/statora-plus-pro-banner.webp', __FILE__)) . '" alt="Statora Plus Pro — Advanced WooCommerce Analytics" loading="lazy">';
+            echo '<div class="statpl-pro-promo-content">';
+            echo '<span class="statpl-pro-promo-eyebrow">' . esc_html__('Unlock more insights', 'statora-plus') . '</span>';
+            echo '<h2 id="statpl-pro-promo-title">' . esc_html__('Take your store analytics further with Statora Plus Pro', 'statora-plus') . '</h2>';
+            echo '<p class="statpl-pro-promo-intro">' . esc_html__('Discover a more complete way to monitor your WooCommerce store performance. Statora Plus Pro helps you explore product data, follow sales trends and organize your analysis.', 'statora-plus') . '</p>';
+            echo '<ul class="statpl-pro-promo-features">';
+            echo '<li>' . esc_html__('More detailed product analytics', 'statora-plus') . '</li>';
+            echo '<li>' . esc_html__('Charts and reporting tools', 'statora-plus') . '</li>';
+            echo '<li>' . esc_html__('PDF and Excel exports', 'statora-plus') . '</li>';
+            echo '<li>' . esc_html__('Scheduled email reports', 'statora-plus') . '</li>';
+            echo '</ul>';
+            echo '<p class="statpl-pro-promo-body">' . esc_html__('Review product performance, keep track of your store’s key figures and create reports you can use in your day-to-day business management.', 'statora-plus') . '</p>';
+            echo '<div class="statpl-pro-promo-actions">';
+            echo '<a class="button button-primary statpl-pro-promo-button" href="https://freemind95.github.io/statora-plus-pro-site/" target="_blank" rel="noopener noreferrer">' . esc_html__('Explore Statora Plus Pro', 'statora-plus') . '</a>';
+            echo '<a class="button statpl-pro-promo-button-secondary" href="https://checkout.freemius.com/plugin/46802/plan/83292/?billing_cycle_selector=responsive_list" target="_blank" rel="noopener noreferrer">' . esc_html__('Get Statora Plus Pro', 'statora-plus') . '</a>';
+            echo '</div>';
+            echo '<p class="statpl-pro-promo-note">' . esc_html__('Visit the product page to learn more about features and available licenses.', 'statora-plus') . '</p>';
+            echo '</div></section></div>';
+            return;
+        }
+
         if (!class_exists('WooCommerce')) {
-           echo '<nav class="nav-tab-wrapper"><a class="nav-tab '.($view === 'overview' ? 'nav-tab-active' : '').'" href="'.esc_url($overview_url).'">' . esc_html__('Overview', 'statora-plus') . '</a><a class="nav-tab '.($view === 'products' ? 'nav-tab-active' : '').'" href="'.esc_url($products_url).'">' . esc_html__('Product Statistics', 'statora-plus') . '</a></nav>';
+           echo '<nav class="nav-tab-wrapper"><a class="nav-tab '.($view === 'overview' ? 'nav-tab-active' : '').'" href="'.esc_url($overview_url).'">' . esc_html__('Overview', 'statora-plus') . '</a><a class="nav-tab '.($view === 'products' ? 'nav-tab-active' : '').'" href="'.esc_url($products_url).'">' . esc_html__('Product Statistics', 'statora-plus') . '</a><a class="nav-tab statpl-pro-nav-tab" href="'.esc_url($pro_url).'"><span class="statpl-pro-nav-name">Statora Plus</span><span class="statpl-pro-nav-badge">Pro</span></a></nav>';
         return;
         }
 
@@ -10285,8 +10347,6 @@ private function initialize_slimstat_view_import() {
         $page = max(1, isset($_GET['paged']) ? absint($_GET['paged']) : 1);
         $per_page = 25;
         $statuses = ['publish','private','draft','pending'];
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only view switch, restricted to products or overview.
-        $view = isset($_GET['view']) && sanitize_key(wp_unslash($_GET['view'])) === 'products' ? 'products' : 'overview';
         $numeric_keys = ['views','views24','orders','orders24','units','units24','revenue','revenue24','cancelled','cancelled24','refunds','refunds24','stock'];
 
         // SQL-level filtering, ordering and pagination for catalog fields and grouped order/view metrics.
@@ -10472,7 +10532,7 @@ if (false === $sku_ids) {
         echo '<div class="wrap statpl-metrics-wrap"><h1>Statora Plus</h1>';
         $overview_url = add_query_arg(['page'=>'statpl-product-metrics','view'=>'overview'], admin_url('admin.php'));
         $products_url = add_query_arg(['page'=>'statpl-product-metrics','view'=>'products'], admin_url('admin.php'));
-        echo '<nav class="nav-tab-wrapper"><a class="nav-tab '.($view === 'overview' ? 'nav-tab-active' : '').'" href="'.esc_url($overview_url).'">' . esc_html__('Overview', 'statora-plus') . '</a><a class="nav-tab '.($view === 'products' ? 'nav-tab-active' : '').'" href="'.esc_url($products_url).'">' . esc_html__('Product Statistics', 'statora-plus') . '</a></nav>';
+        echo '<nav class="nav-tab-wrapper"><a class="nav-tab '.($view === 'overview' ? 'nav-tab-active' : '').'" href="'.esc_url($overview_url).'">' . esc_html__('Overview', 'statora-plus') . '</a><a class="nav-tab '.($view === 'products' ? 'nav-tab-active' : '').'" href="'.esc_url($products_url).'">' . esc_html__('Product Statistics', 'statora-plus') . '</a><a class="nav-tab statpl-pro-nav-tab" href="'.esc_url($pro_url).'"><span class="statpl-pro-nav-name">Statora Plus</span><span class="statpl-pro-nav-badge">Pro</span></a></nav>';
 
         $this->render_historical_import_notice();
         if ($view === 'overview') {

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Statora Plus 0.11.49\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 00:36+0200\n"
+"POT-Creation-Date: 2026-11-17 22:55+0200\n"
 "PO-Revision-Date: 2026-11-16 00:34+0200\n"
 "Last-Translator: Peter Barton <peter@papa.home>\n"
 "Language-Team: Greek <team@lists.gnome.gr>\n"
@@ -38,8 +38,12 @@ msgid "Historical Data Processing"
 msgstr "Επεξεργασία ιστορικών δεδομένων"
 
 #: statora-plus.php:783
-msgid "The initial import of historical product views is in progress. Statistics may be incomplete until the process is finished."
-msgstr "Η αρχική εισαγωγή ιστορικών προβολών προϊόντων βρίσκεται σε εξέλιξη. Τα στατιστικά ενδέχεται να μην είναι πλήρη μέχρι να ολοκληρωθεί η διαδικασία."
+msgid ""
+"The initial import of historical product views is in progress. Statistics "
+"may be incomplete until the process is finished."
+msgstr ""
+"Η αρχική εισαγωγή ιστορικών προβολών προϊόντων βρίσκεται σε εξέλιξη. Τα "
+"στατιστικά ενδέχεται να μην είναι πλήρη μέχρι να ολοκληρωθεί η διαδικασία."
 
 #: statora-plus.php:786 statora-plus.php:790 statora-plus.php:794
 #: statora-plus.php:798
@@ -47,20 +51,33 @@ msgid "Statora Plus is ready!"
 msgstr "Το Statora Plus είναι έτοιμο!"
 
 #: statora-plus.php:787
-msgid "The import of previously recorded product views for your store has been completed successfully."
-msgstr "Η εισαγωγή των προηγούμενων καταγεγραμμένων προβολών προϊόντων για το κατάστημά σας ολοκληρώθηκε με επιτυχία."
+msgid ""
+"The import of previously recorded product views for your store has been "
+"completed successfully."
+msgstr ""
+"Η εισαγωγή των προηγούμενων καταγεγραμμένων προβολών προϊόντων για το "
+"κατάστημά σας ολοκληρώθηκε με επιτυχία."
 
 #: statora-plus.php:791
-msgid "The import of previously recorded product views for your store was partially completed."
-msgstr "Η εισαγωγή των προηγούμενων καταγεγραμμένων προβολών προϊόντων για το κατάστημά σας ολοκληρώθηκε μερικώς."
+msgid ""
+"The import of previously recorded product views for your store was partially "
+"completed."
+msgstr ""
+"Η εισαγωγή των προηγούμενων καταγεγραμμένων προβολών προϊόντων για το "
+"κατάστημά σας ολοκληρώθηκε μερικώς."
 
 #: statora-plus.php:795
 msgid "No previously recorded product views were available for import."
-msgstr "Δεν υπήρχαν προηγουμένως καταγεγραμμένες προβολές προϊόντων διαθέσιμες για εισαγωγή."
+msgstr ""
+"Δεν υπήρχαν προηγουμένως καταγεγραμμένες προβολές προϊόντων διαθέσιμες για "
+"εισαγωγή."
 
 #: statora-plus.php:799
-msgid "Your historical product views could not be imported due to a technical issue."
-msgstr "Δεν ήταν δυνατή η εισαγωγή των ιστορικών προβολών προϊόντων λόγω τεχνικού προβλήματος."
+msgid ""
+"Your historical product views could not be imported due to a technical issue."
+msgstr ""
+"Δεν ήταν δυνατή η εισαγωγή των ιστορικών προβολών προϊόντων λόγω τεχνικού "
+"προβλήματος."
 
 #: statora-plus.php:805
 msgid "Dismiss notification"
@@ -68,15 +85,19 @@ msgstr "Κλείσιμο ειδοποίησης"
 
 #: statora-plus.php:811
 msgid "Statora Plus will now independently track your product views."
-msgstr "Το Statora Plus θα καταγράφει πλέον αυτόνομα τις προβολές των προϊόντων σας."
+msgstr ""
+"Το Statora Plus θα καταγράφει πλέον αυτόνομα τις προβολές των προϊόντων σας."
 
 #: statora-plus.php:813
 msgid "From now on, Statora Plus independently tracks new product views."
-msgstr "Από εδώ και στο εξής, το Statora Plus καταγράφει αυτόνομα τις νέες προβολές προϊόντων."
+msgstr ""
+"Από εδώ και στο εξής, το Statora Plus καταγράφει αυτόνομα τις νέες προβολές "
+"προϊόντων."
 
 #: statora-plus.php:815
 msgid "Statora Plus continues to independently track new product views."
-msgstr "Το Statora Plus συνεχίζει να καταγράφει αυτόνομα τις νέες προβολές προϊόντων."
+msgstr ""
+"Το Statora Plus συνεχίζει να καταγράφει αυτόνομα τις νέες προβολές προϊόντων."
 
 #: statora-plus.php:817
 msgid "No further action is required from you."
@@ -95,26 +116,38 @@ msgid "Initial Setup and View History"
 msgstr "Αρχική εγκατάσταση και ιστορικό προβολών"
 
 #: statora-plus.php:845
-msgid "A historical view source could not be fully read. Statora Plus continues to independently track new product views."
-msgstr "Δεν ήταν δυνατή η πλήρης ανάγνωση μιας πηγής ιστορικών προβολών. Το Statora Plus συνεχίζει να καταγράφει αυτόνομα τις νέες προβολές προϊόντων."
+msgid ""
+"A historical view source could not be fully read. Statora Plus continues to "
+"independently track new product views."
+msgstr ""
+"Δεν ήταν δυνατή η πλήρης ανάγνωση μιας πηγής ιστορικών προβολών. Το Statora "
+"Plus συνεχίζει να καταγράφει αυτόνομα τις νέες προβολές προϊόντων."
 
 #: statora-plus.php:848
 msgid "Its historical data could not be read."
 msgstr "Δεν ήταν δυνατή η ανάγνωση των ιστορικών δεδομένων της."
 
 #: statora-plus.php:851
-msgid "The import was partially completed. Successfully imported records have been retained, and independent tracking continues."
-msgstr "Η εισαγωγή ολοκληρώθηκε μερικώς. Οι εγγραφές που εισήχθησαν με επιτυχία διατηρούνται και η αυτόνομη καταγραφή συνεχίζεται."
+msgid ""
+"The import was partially completed. Successfully imported records have been "
+"retained, and independent tracking continues."
+msgstr ""
+"Η εισαγωγή ολοκληρώθηκε μερικώς. Οι εγγραφές που εισήχθησαν με επιτυχία "
+"διατηρούνται και η αυτόνομη καταγραφή συνεχίζεται."
 
 #: statora-plus.php:854
-msgid "The detailed report is temporarily unavailable. Store statistics are not affected."
-msgstr "Η αναλυτική αναφορά δεν είναι προσωρινά διαθέσιμη. Τα στατιστικά του καταστήματος δεν επηρεάζονται."
+msgid ""
+"The detailed report is temporarily unavailable. Store statistics are not "
+"affected."
+msgstr ""
+"Η αναλυτική αναφορά δεν είναι προσωρινά διαθέσιμη. Τα στατιστικά του "
+"καταστήματος δεν επηρεάζονται."
 
 #: statora-plus.php:857
 msgid "Summary of historical product view import results."
 msgstr "Συνοπτικά αποτελέσματα εισαγωγής ιστορικών προβολών προϊόντων."
 
-#: statora-plus.php:857
+#: statora-plus.php:859
 msgid "Source"
 msgstr "Πηγή"
 
@@ -152,31 +185,49 @@ msgstr "Δεν υπάρχουν διαθέσιμα ιστορικά δεδομέ
 
 #: statora-plus.php:872
 msgid "Some records could not be imported after multiple retry attempts."
-msgstr "Ορισμένες εγγραφές δεν ήταν δυνατό να εισαχθούν μετά από πολλαπλές προσπάθειες."
+msgstr ""
+"Ορισμένες εγγραφές δεν ήταν δυνατό να εισαχθούν μετά από πολλαπλές "
+"προσπάθειες."
 
 #: statora-plus.php:877
 msgid "Understanding the Results"
 msgstr "Κατανόηση των αποτελεσμάτων"
 
 #: statora-plus.php:878
-msgid "Some historical records could not be imported. Successfully imported records have been retained, and Statora Plus continues to independently track new views as usual."
-msgstr "Ορισμένες ιστορικές εγγραφές δεν ήταν δυνατό να εισαχθούν. Οι εγγραφές που εισήχθησαν με επιτυχία διατηρούνται και το Statora Plus συνεχίζει κανονικά την αυτόνομη καταγραφή νέων προβολών."
+msgid ""
+"Some historical records could not be imported. Successfully imported records "
+"have been retained, and Statora Plus continues to independently track new "
+"views as usual."
+msgstr ""
+"Ορισμένες ιστορικές εγγραφές δεν ήταν δυνατό να εισαχθούν. Οι εγγραφές που "
+"εισήχθησαν με επιτυχία διατηρούνται και το Statora Plus συνεχίζει κανονικά "
+"την αυτόνομη καταγραφή νέων προβολών."
 
 #: statora-plus.php:880
-msgid "This report contains aggregated results only. No personal visitor information is stored or displayed."
-msgstr "Αυτή η αναφορά περιλαμβάνει μόνο συγκεντρωτικά αποτελέσματα. Δεν αποθηκεύονται ούτε εμφανίζονται προσωπικά στοιχεία επισκεπτών."
+msgid ""
+"This report contains aggregated results only. No personal visitor "
+"information is stored or displayed."
+msgstr ""
+"Αυτή η αναφορά περιλαμβάνει μόνο συγκεντρωτικά αποτελέσματα. Δεν "
+"αποθηκεύονται ούτε εμφανίζονται προσωπικά στοιχεία επισκεπτών."
 
-#: statora-plus.php:208
+#: statora-plus.php:2084
 msgid "WooCommerce is not active. Product/order statistics are unavailable."
-msgstr "Το WooCommerce δεν είναι ενεργό. Τα στατιστικά προϊόντων και παραγγελιών δεν είναι διαθέσιμα."
+msgstr ""
+"Το WooCommerce δεν είναι ενεργό. Τα στατιστικά προϊόντων και παραγγελιών δεν "
+"είναι διαθέσιμα."
 
 #: statora-plus.php:2286
 msgid "Deactivate Statora Plus"
 msgstr "Απενεργοποίηση Statora Plus"
 
 #: statora-plus.php:2287
-msgid "Would you like to keep the statistics and data in case you reactivate Statora Plus in the future?"
-msgstr "Θέλετε να διατηρήσετε τα στατιστικά και τα δεδομένα σε περίπτωση που ενεργοποιήσετε ξανά το Statora Plus στο μέλλον;"
+msgid ""
+"Would you like to keep the statistics and data in case you reactivate "
+"Statora Plus in the future?"
+msgstr ""
+"Θέλετε να διατηρήσετε τα στατιστικά και τα δεδομένα σε περίπτωση που "
+"ενεργοποιήσετε ξανά το Statora Plus στο μέλλον;"
 
 #: statora-plus.php:2288
 msgid "Yes, keep all data"
@@ -291,8 +342,12 @@ msgid "Net Orders:"
 msgstr "Καθαρές παραγγελίες:"
 
 #: statora-plus.php:10625
-msgid "Orders that are processing or completed, excluding cancelled or fully refunded orders."
-msgstr "Παραγγελίες σε επεξεργασία ή ολοκληρωμένες, χωρίς ακυρωμένες ή πλήρως επιστραφείσες παραγγελίες."
+msgid ""
+"Orders that are processing or completed, excluding cancelled or fully "
+"refunded orders."
+msgstr ""
+"Παραγγελίες σε επεξεργασία ή ολοκληρωμένες, χωρίς ακυρωμένες ή πλήρως "
+"επιστραφείσες παραγγελίες."
 
 #: statora-plus.php:10627
 msgid "Orders Today:"
@@ -308,27 +363,61 @@ msgstr "Πωληθέντα τεμάχια:"
 
 #: statora-plus.php:10629
 msgid "Items from orders marked as completed by the store owner."
-msgstr "Τεμάχια παραγγελιών που έχουν σημειωθεί ως ολοκληρωμένες από τον ιδιοκτήτη του καταστήματος."
+msgstr ""
+"Τεμάχια παραγγελιών που έχουν σημειωθεί ως ολοκληρωμένες από τον ιδιοκτήτη "
+"του καταστήματος."
 
 #: statora-plus.php:10631
 msgid "Revenue:"
 msgstr "Έσοδα:"
 
 #: statora-plus.php:10631
-msgid "Revenue is recognized when an order is marked as Completed, after the customer has received it. Daily figures are based on the completion date."
-msgstr "Τα έσοδα αναγνωρίζονται όταν μια παραγγελία σημειωθεί ως Ολοκληρωμένη, αφού ο πελάτης την παραλάβει. Η ημερήσια μέτρηση βασίζεται στην ημερομηνία ολοκλήρωσης."
+msgid ""
+"Revenue is recognized when an order is marked as Completed, after the "
+"customer has received it. Daily figures are based on the completion date."
+msgstr ""
+"Τα έσοδα αναγνωρίζονται όταν μια παραγγελία σημειωθεί ως Ολοκληρωμένη, αφού "
+"ο πελάτης την παραλάβει. Η ημερήσια μέτρηση βασίζεται στην ημερομηνία "
+"ολοκλήρωσης."
 
 #: statora-plus.php:10633
-msgid "The overview counts one cancellation per order and one refund per WooCommerce refund record. In product statistics, events are attributed to the products they concern. An unpaid cancellation, such as an unpaid cash-on-delivery order, counts only as a cancellation. A full monetary refund before an order is marked as Completed counts as both a refund and a cancellation, provided a payment was recorded; returned quantities do not need to have been entered. A full refund after completion counts as both a refund and a cancellation only when the entire amount has been refunded and all product quantities have been recorded as refunded. A partial refund counts as a refund, not as a cancellation."
-msgstr "Η συνολική εικόνα μετρά μία ακύρωση ανά παραγγελία και μία επιστροφή ανά εγγραφή επιστροφής χρημάτων στο WooCommerce. Στα στατιστικά ανά προϊόν, τα συμβάντα αποδίδονται στα προϊόντα που αφορούν. Μια απλήρωτη ακύρωση, όπως μια απλήρωτη παραγγελία αντικαταβολής, μετρά μόνο ως ακύρωση. Μια πλήρης χρηματική επιστροφή πριν η παραγγελία σημειωθεί ως Ολοκληρωμένη μετρά τόσο ως επιστροφή χρημάτων όσο και ως ακύρωση, εφόσον έχει καταγραφεί πληρωμή· δεν απαιτείται να έχουν καταχωριστεί οι επιστρεφόμενες ποσότητες. Μια πλήρης επιστροφή μετά την ολοκλήρωση μετρά τόσο ως επιστροφή χρημάτων όσο και ως ακύρωση μόνο όταν έχει επιστραφεί ολόκληρο το ποσό και έχουν καταχωριστεί ως επιστραφείσες όλες οι ποσότητες των προϊόντων. Μια μερική επιστροφή μετρά ως επιστροφή χρημάτων και όχι ως ακύρωση."
+msgid ""
+"The overview counts one cancellation per order and one refund per "
+"WooCommerce refund record. In product statistics, events are attributed to "
+"the products they concern. An unpaid cancellation, such as an unpaid cash-on-"
+"delivery order, counts only as a cancellation. A full monetary refund before "
+"an order is marked as Completed counts as both a refund and a cancellation, "
+"provided a payment was recorded; returned quantities do not need to have "
+"been entered. A full refund after completion counts as both a refund and a "
+"cancellation only when the entire amount has been refunded and all product "
+"quantities have been recorded as refunded. A partial refund counts as a "
+"refund, not as a cancellation."
+msgstr ""
+"Η συνολική εικόνα μετρά μία ακύρωση ανά παραγγελία και μία επιστροφή ανά "
+"εγγραφή επιστροφής χρημάτων στο WooCommerce. Στα στατιστικά ανά προϊόν, τα "
+"συμβάντα αποδίδονται στα προϊόντα που αφορούν. Μια απλήρωτη ακύρωση, όπως "
+"μια απλήρωτη παραγγελία αντικαταβολής, μετρά μόνο ως ακύρωση. Μια πλήρης "
+"χρηματική επιστροφή πριν η παραγγελία σημειωθεί ως Ολοκληρωμένη μετρά τόσο "
+"ως επιστροφή χρημάτων όσο και ως ακύρωση, εφόσον έχει καταγραφεί πληρωμή· "
+"δεν απαιτείται να έχουν καταχωριστεί οι επιστρεφόμενες ποσότητες. Μια πλήρης "
+"επιστροφή μετά την ολοκλήρωση μετρά τόσο ως επιστροφή χρημάτων όσο και ως "
+"ακύρωση μόνο όταν έχει επιστραφεί ολόκληρο το ποσό και έχουν καταχωριστεί ως "
+"επιστραφείσες όλες οι ποσότητες των προϊόντων. Μια μερική επιστροφή μετρά ως "
+"επιστροφή χρημάτων και όχι ως ακύρωση."
 
 #: statora-plus.php:10635
 msgid "Stock:"
 msgstr "Απόθεμα:"
 
 #: statora-plus.php:10635
-msgid "Stock reservation and reduction are handled by WooCommerce. Statora Plus does not modify stock; it recognizes units sold and revenue only when an order is marked as Completed."
-msgstr "Η δέσμευση και η μείωση αποθέματος πραγματοποιούνται από το WooCommerce. Το Statora Plus δεν μεταβάλλει το απόθεμα· αναγνωρίζει πωληθέντα τεμάχια και έσοδα μόνο όταν μια παραγγελία σημειωθεί ως Ολοκληρωμένη."
+msgid ""
+"Stock reservation and reduction are handled by WooCommerce. Statora Plus "
+"does not modify stock; it recognizes units sold and revenue only when an "
+"order is marked as Completed."
+msgstr ""
+"Η δέσμευση και η μείωση αποθέματος πραγματοποιούνται από το WooCommerce. Το "
+"Statora Plus δεν μεταβάλλει το απόθεμα· αναγνωρίζει πωληθέντα τεμάχια και "
+"έσοδα μόνο όταν μια παραγγελία σημειωθεί ως Ολοκληρωμένη."
 
 #: statora-plus.php:10641
 msgid "Sort By"
@@ -447,16 +536,24 @@ msgid "Stock Management Is Disabled"
 msgstr "Δεν γίνεται διαχείριση αποθέματος"
 
 #: statora-plus.php:10722
-msgid "This data is intended for product monitoring and analysis, not as an accounting report."
-msgstr "Τα στοιχεία προορίζονται για παρακολούθηση και ανάλυση προϊόντων, όχι ως λογιστική αναφορά."
+msgid ""
+"This data is intended for product monitoring and analysis, not as an "
+"accounting report."
+msgstr ""
+"Τα στοιχεία προορίζονται για παρακολούθηση και ανάλυση προϊόντων, όχι ως "
+"λογιστική αναφορά."
 
 #: statora-plus.php:10689
 msgid "Number of WooCommerce refund records attributed to this product."
-msgstr "Αριθμός εγγραφών επιστροφής χρημάτων του WooCommerce που αντιστοιχούν σε αυτό το προϊόν."
+msgstr ""
+"Αριθμός εγγραφών επιστροφής χρημάτων του WooCommerce που αντιστοιχούν σε "
+"αυτό το προϊόν."
 
 #: statora-plus.php:10691
 msgid "Number of WooCommerce refund records attributed to this product today."
-msgstr "Αριθμός εγγραφών επιστροφής χρημάτων του WooCommerce που αντιστοιχούν σε αυτό το προϊόν και καταγράφηκαν σήμερα."
+msgstr ""
+"Αριθμός εγγραφών επιστροφής χρημάτων του WooCommerce που αντιστοιχούν σε "
+"αυτό το προϊόν και καταγράφηκαν σήμερα."
 
 #: statora-plus.php:10584
 msgid "Total Refunds"
@@ -465,3 +562,62 @@ msgstr "Συνολικές Επιστροφές Χρημάτων"
 #: statora-plus.php:10590
 msgid "Total Refunds Today"
 msgstr "Συνολικές Επιστροφές Χρημάτων σήμερα"
+
+msgid "Statora Plus Pro"
+msgstr "Statora Plus Pro"
+
+msgid "Unlock more insights"
+msgstr "Ανακάλυψε περισσότερες δυνατότητες"
+
+msgid "Take your store analytics further with Statora Plus Pro"
+msgstr "Προχώρησε την ανάλυση του καταστήματός σου με το Statora Plus Pro"
+
+msgid "More detailed product analytics"
+msgstr "Πιο αναλυτικά στατιστικά προϊόντων"
+
+msgid "Charts and reporting tools"
+msgstr "Γραφήματα και εργαλεία αναφορών"
+
+msgid "PDF and Excel exports"
+msgstr "Εξαγωγή σε PDF και Excel"
+
+msgid "Scheduled email reports"
+msgstr "Προγραμματισμένες αναφορές email"
+
+msgid "Explore Statora Plus Pro"
+msgstr "Δες το Statora Plus Pro"
+
+msgid "Get Statora Plus Pro"
+msgstr "Απόκτησε το Statora Plus Pro"
+
+msgid ""
+"Visit the product page to learn more about features and available licenses."
+msgstr ""
+"Επισκέψου τη σελίδα παρουσίασης για να μάθεις περισσότερα για τις "
+"δυνατότητες και τις διαθέσιμες άδειες."
+
+msgid ""
+"Discover a more complete way to monitor your WooCommerce store performance. "
+"Statora Plus Pro helps you explore product data, follow sales trends and "
+"organize your analysis."
+msgstr ""
+"Ανακάλυψε έναν πιο ολοκληρωμένο τρόπο να παρακολουθείς την απόδοση του "
+"WooCommerce καταστήματός σου. Το Statora Plus Pro σε βοηθά να εξερευνάς τα "
+"δεδομένα των προϊόντων, να παρακολουθείς την πορεία των πωλήσεων και να "
+"οργανώνεις την ανάλυσή σου."
+
+msgid ""
+"Review product performance, keep track of your store’s key figures and "
+"create reports you can use in your day-to-day business management."
+msgstr ""
+"Εξέτασε την απόδοση των προϊόντων σου, παρακολούθησε τα σημαντικά στοιχεία "
+"του καταστήματος και δημιούργησε αναφορές που μπορείς να αξιοποιήσεις στην "
+"καθημερινή διαχείριση της επιχείρησής σου."
+
+#~ msgid ""
+#~ "Get more ways to understand your WooCommerce store performance, explore "
+#~ "product data and create useful reports."
+#~ msgstr ""
+#~ "Απόκτησε περισσότερους τρόπους να κατανοείς την απόδοση του WooCommerce "
+#~ "καταστήματός σου, να εξερευνάς τα δεδομένα προϊόντων και να δημιουργείς "
+#~ "χρήσιμες αναφορές."
